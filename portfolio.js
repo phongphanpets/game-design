@@ -69,6 +69,13 @@ function reveal(hash){
     requestAnimationFrame(()=>{if(location.hash===hash)$('#work').scrollIntoView({block:'start'})});
     return;
   }
+  if(hash==='#patch-regression'||hash==='#timer-case'){
+    showPick('qa-paths');
+    const panel=document.getElementById(hash.slice(1));
+    if(panel.tagName==='DETAILS')panel.open=true;
+    requestAnimationFrame(()=>{if(location.hash===hash)panel.scrollIntoView({block:'start'})});
+    return;
+  }
   if(isPick(hash)){
     showPick(hash==='#highlights'?pickPanels[0].id:hash.slice(1));
     requestAnimationFrame(()=>{if(isPick(location.hash))$('#work').scrollIntoView({block:'start'})});
@@ -78,7 +85,12 @@ function reveal(hash){
   const target=document.getElementById(hash.slice(1));
   if(!target)return;
   if(target.closest('section[hidden]'))showWork('all');
-  if(hash==='#design-references'||hash==='#tempo')$('.choices [aria-controls="'+target.id+'"]').click();
+  if(target.matches('.cases article')){
+    const index=all('.cases article').indexOf(target);
+    all('.choices button').forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
+    all('.cases article').forEach((item,i)=>item.hidden=index!==i);
+    requestAnimationFrame(()=>{if(location.hash===hash)target.scrollIntoView({block:'start'})});
+  }
   const fold=target.closest('details');
   if(fold)fold.open=true;
   if(target.tagName==='DETAILS')target.open=true;
@@ -103,7 +115,9 @@ group('.ux-levels',i=>{
   uxRows.forEach((row,n)=>row.classList.toggle('is-learned',n===i));
   showUXState();
 });
-group('#qa-triggers',i=>all('.qa-outcome dl').forEach((dl,n)=>dl.hidden=n!==i));
+for(const area of ['qa','timer']){
+  group('#'+area+'-triggers',(i,b)=>b.closest('.qa-check').querySelectorAll('dl').forEach((dl,n)=>dl.hidden=n!==i));
+}
 
 // The portfolio example uses two independent character logs. A visit stands in
 // for meeting all of a wing's objectives, which still need to be reported.
@@ -173,12 +187,12 @@ group('.roles',i=>$('#roleText').textContent=[
  'Caster · A back-row caster creates a choice. Can the party reach it without pulling the next group?',
  'Area attack · I’d keep one exit clear so a hazard forces movement without trapping the party on the stairs.'
 ][i]);
+all('.choices button').forEach((b,i)=>b.setAttribute('aria-controls',all('.cases article')[i].id));
 group('.choices',i=>{
   const articles=all('.cases article');
   articles.forEach((a,j)=>a.hidden=i!==j);
-  if(['#design-references','#tempo'].includes(location.hash)&&'#'+articles[i].id!==location.hash)history.replaceState(null,'','#tools');
+  if(articles[i].id)markView('#'+articles[i].id);
 });
-reveal(location.hash);
 $('#quantity').onchange=e=>$('output').textContent={
   unknown:'Unverifiable · Request a clearer receipt.',fail:'Fail · The receipt is short by two items.',pass:'Pass · The quantity matches the spec.'
 }[e.target.value];
@@ -303,3 +317,10 @@ if('IntersectionObserver' in window){
   }).observe($('.skill-film'));
 }else if(!motionPref.matches)startSkill();
 
+
+group('#placement-views',i=>{
+  $('.spawn-fig').dataset.stage=String(i);
+  all('.spawn-guide span').forEach((node,k)=>node.hidden=i!==k);
+});
+
+reveal(location.hash);

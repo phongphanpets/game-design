@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quest Design, Cooperative Games &amp; QA</title>
+<title>Phongphan Phetsrimoung | Game Design &amp; QA</title>
 <meta name="description" content="Explore Phongphan’s multiplayer quest rules, dungeon layouts, encounters, co-op games and AI-assisted tools for game design and QA.">
-<link rel="stylesheet" href="portfolio.css?v=dc8aa9a225">
-<link rel="stylesheet" href="language.css?v=e24510efb2">
+<link rel="stylesheet" href="portfolio.css?v=1744b6ed6084">
+<link rel="stylesheet" href="language.css?v=e24510efb2e5">
 </head>
 <body id="home">
 <a class="skip" href="#work">Skip to work</a>
@@ -14,13 +14,13 @@
 <path fill="#f4f7ee" d="M6 12h2v-2h2V8h2V6h2V4h2V2h5v5h-2v2h-2v2h-2v2h-2v2h-2v1H9z"/>
 <path fill="#80cbcb" d="M9 13h2v-2h2V9h2V7h2V5h2V3h2v4h-2v2h-2v2h-2v2h-2v2h-2v1z"/>
 <path fill="#f7b945" d="M1 18h3v-2h2v-2H4v-2H2V9h3v2h2v2h2v2h2v2h2v3h-3v-2H8v-2H6v2H4v3H1z"/></svg>Por<span>.</span></a>
-<nav><a href="#work">Work</a><a href="#tools">Tools</a><a href="#experience">Experience</a></nav>
+<nav><a href="#work">Work</a><a href="#qa-paths">QA</a><a href="#tools">Tools</a><a href="#ai-workflows">AI</a><a href="#experience">Experience</a></nav>
 <a class="reach" href="mailto:phongphan.pets@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
 </header>
 <div class="wrap hero">
 <div><div class="kicker">Game designer &amp; QA</div>
 <h1>Phongphan<br>Phetsrimoung<span>.</span></h1>
-<p>I design dungeons and co-op games where friends with different playstyles can win together.</p>
+<p>I design multiplayer dungeons and test what happens when friends take different routes or finish a quest at different times.</p>
 <div class="actions"><a class="primary" href="#work">Explore work</a><button class="outline" id="docs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2h7l4 4v12H4V2z M11 2v5h5 M7 10h6 M7 13h6"/></svg>Résumé &amp; CV</button></div>
 </div>
 <figure class="showcase drawing" aria-label="Project gallery">
@@ -60,8 +60,8 @@
 <h3>Who takes the hit?</h3>
 <p class="lead">The boss marks the healer. The rest of the party has seconds to form a shield.</p>
 <p>I designed a charge that rewards stepping into danger. Each blocker reduces the damage that reaches the healer, but taking two charges in a row is risky. The party has a reason to rotate who stands in front.</p>
-<p>I also worked with a level designer on routes, stairs and sightlines, then playtested the dungeon in the client.</p>
-<div class="pick-links"><a class="primary" href="#skills">See 7 boss skills →</a><a href="#hub">Explore the blockout</a><a href="#quest-demo">Try the quest</a></div>
+<p>I also wrote a quest rule for the player who stops to read. If the party finishes an objective during dialogue, that player can still report it in the same run.</p>
+<div class="pick-links"><a class="primary" href="#skills">See 7 boss skills →</a><a href="#hub">Explore the blockout</a><a href="#party-credit">Read the party rule</a><a href="#quest-demo">Try the quest</a></div>
 </div></article>
 <article class="pick-panel split spotlight" id="highlight-farm" aria-label="Farm Kitchen systems design" hidden>
 <figure><a href="#farm" aria-label="Open Farm Kitchen"><img width="1736" height="764" loading="lazy" src="FarmKitchen_V81/15_Lunch_For_Two.jpg" alt="A table of two guests on the dining terrace in Farm Kitchen."></a>
@@ -113,10 +113,19 @@
 </article>
 <article class="pick-panel" id="qa-paths" hidden aria-label="Game QA and tools">
 <div class="qa-head">
-<div><div class="kicker">04 &nbsp; / &nbsp; Game QA · Live operations</div><h3>Testing the edge cases</h3></div>
+<div><div class="kicker">04 &nbsp; / &nbsp; Game QA · Live operations</div><h3>One crash, two upgrades</h3></div>
 <div class="qc-cta"><a class="qa-tools" href="#checklist">How I planned release testing ↓</a><a class="qa-tools" href="#tools">Jump to QA tools ↓</a></div>
 </div>
-<div class="qa-case">
+<div class="qa-case" id="patch-regression">
+<div><small>Patch testing · Live MMORPG</small><h4>Both skills passed on their own.</h4><p>During maintenance I noticed something was wrong and alerted the team. I could reproduce the delayed crash only after upgrading both skills. I added that combination to every patch’s regression checklist.</p>
+<p class="note">Compare the two test cases. The result identifies a trigger, while the underlying cause still needed investigation.</p></div>
+<div class="qa-check"><div class="controls" id="qa-triggers" role="group" aria-label="Compare skill upgrade tests">
+<button aria-pressed="true">One at a time</button><button aria-pressed="false">Both together</button></div>
+<div class="qa-outcome" aria-live="polite">
+<dl><dt>Steps</dt><dd>Upgrade each skill in a separate test.</dd><dt>Observed</dt><dd>Neither test reproduced the crash.</dd><dt>Next check</dt><dd>Try both upgrades in the same run.</dd></dl>
+<dl hidden><dt>Steps</dt><dd>Upgrade both skills and keep playing.</dd><dt>Observed</dt><dd>The game crashed after a delay.</dd><dt>Next check</dt><dd>Repeat the combined case on every patch and watch for a delayed crash.</dd></dl>
+</div></div></div>
+<div class="folds extra-check"><details id="timer-case"><summary>Minigame QA · Two paths to the same error</summary><div class="qa-case">
 <div>
 <small>Bug reports &nbsp; / &nbsp; Timed minigame</small>
 <h4>One error, two ways to reach it</h4>
@@ -124,13 +133,13 @@
 <p class="note">The message alone couldn’t tell us whether the bugs shared a cause.</p>
 </div>
 <div class="qa-check">
-<div class="controls" id="qa-triggers" role="group" aria-label="Select reproduction path"><button aria-pressed="true">Time runs out</button><button aria-pressed="false">Targets pile up</button></div>
+<div class="controls" id="timer-triggers" role="group" aria-label="Select reproduction path"><button aria-pressed="true">Time runs out</button><button aria-pressed="false">Targets pile up</button></div>
 <div class="qa-outcome" aria-live="polite">
 <dl><dt>Steps</dt><dd>Let the timer expire before taking all the required shots.</dd><dt>Observed</dt><dd>A generic error replaced the end of the round.</dd><dt>Expected</dt><dd>Show the loss and offer a way to retry.</dd></dl>
 <dl hidden><dt>Steps</dt><dd>Let several targets build up, then clear them before they leave the screen.</dd><dt>Observed</dt><dd>The same error appeared after the last target cleared.</dd><dt>Expected</dt><dd>Process the hits and continue without an error.</dd></dl>
 </div></div>
 </div>
-<div class="folds ux-more"><details><summary>Which character should load after sign-in?</summary><p>I mapped sign-in paths for new and returning players. A successful login still leaves a question when a guest profile and a linked account both have a character. I would confirm which progress should appear before writing a pass condition.</p></details>
+</details></div><div class="folds ux-more"><details><summary>Which character should load after sign-in?</summary><p>I mapped sign-in paths for new and returning players. A successful login still leaves a question when a guest profile and a linked account both have a character. I would confirm which progress should appear before writing a pass condition.</p></details>
 <details><summary>What happens at a membership threshold?</summary><p>I listed shop checks just below a points threshold and exactly on it, then considered refunds and scheduled point deductions. For a refund on the day points expire, I’d confirm which event runs first before deciding what tier the player should see.</p></details>
 <details><summary>How did the team speed up shop preparation?</summary><p>I shifted the focus from checking screenshots to validating spreadsheet rows before importing a whole batch. I defined the checks and reviewed the converted data. Our team lead reported that preparation fell from 10–15 minutes per product to about two minutes.</p></details></div>
 <div class="pick-links"><a class="primary" href="#bug-tracking">My bug-tracking proposal →</a><a href="#operations">More investigations</a><a href="#tools">Explore tools and demos</a></div>
@@ -140,8 +149,8 @@
 <div class="split hub-heading">
 <div><div class="kicker">MMORPG · Level, quest &amp; encounter design</div>
 <h3>Two wings, one party</h3>
-<p class="lead">How do you give a party two ways out and a reason to come back?</p></div>
-<div><p>A shortcut across the court gets the party back quickly. The outer loop gives players room to lead enemies away from teammates. I marked two tight entrances and worked with a level designer on the stairs and landings. We checked the exported layout for continuous routes.</p>
+<p class="lead">How can friends explore different routes and still regroup for the next fight?</p></div>
+<div><p>I gave the group a shortcut across the courtyard and a longer route to draw enemies away from teammates. I marked two tight entrances, reviewed the stairs with a level designer and checked that the exported layout connected both routes.</p>
 <p class="note">Team blockout · Design draft for portfolio use only. I worked with a level designer on the routes and used AI to help revise and check the layout.</p></div>
 </div>
 <figure class="blockout-study">
@@ -177,7 +186,7 @@
 <figcaption>
 <button id="skill-play" type="button" aria-controls="skill-film"><span aria-hidden="true"></span><b>Play GIF</b></button>
 <a id="skill-full" href="media/intercept.gif" target="_blank" rel="noopener">Open GIF</a>
-<a id="skill-save" href="media/intercept.gif" download>Save GIF</a>
+<a id="skill-save" href="media/intercept.gif" download target="_blank" rel="noopener">Save GIF</a>
 </figcaption>
 </figure>
 <div class="skill-notes" aria-live="polite" aria-atomic="true">
@@ -369,7 +378,7 @@
 </div>
 <figure id="stair" class="stair-study"><a href="media/descent.png" target="_blank" rel="noopener"><img loading="lazy" src="media/descent.png" alt="Top-down study of a circular hall beside a section through two flights of stairs"></a><figcaption>Design draft · AI-assisted illustration with labels removed. I used a side view to check how the descent could meet the existing entrance.</figcaption></figure>
 </details>
-<details><summary>Party quests · Credit for late arrivals</summary><div class="pair"><div><h4>Where did progress stop?</h4><p>In a simulated party run, two characters missed credit. Their quest logs showed where progress stopped. The cause was still unknown.</p></div><div><h4>A separate design decision</h4><p>What if the party defeats an enemy while a player is still reading? I proposed letting that player report the kill in the same run. Starting a new run clears the kill record. Each player keeps their completed quests.</p></div></div></details>
+<details id="party-credit"><summary>Party quests · Credit for late arrivals</summary><div class="pair"><div><h4>Where did progress stop?</h4><p>In a simulated party run, two characters missed credit. Their quest logs showed where progress stopped. The cause was still unknown.</p></div><div><h4>A separate design decision</h4><p>What if the party defeats an enemy while a player is still reading? I proposed letting that player report the kill in the same run. Starting a new run clears the kill record. Each player keeps their completed quests.</p></div></div></details>
 <details id="combat"><summary>Encounter design · What makes a player back off?</summary>
 <div class="pair">
   <div><h4>Make the second hit a decision</h4>
@@ -485,7 +494,7 @@
     <div>
       <div class="kicker">Game QA &nbsp; / &nbsp; Release planning</div>
       <h3 id="check-title">Release checklist</h3>
-      <p>I built a shared checklist in Google Sheets and trained two testers to use it. Before each release, we needed to know which checks were still open and why.</p>
+      <p>I built a patch checklist in Google Sheets and trained two testers. When a pair of skill upgrades reproduced a delayed crash, I added the combination to every patch.</p><a class="qc-link" href="#patch-regression">Compare the two tests</a>
       <aside class="check-example" aria-label="Illustrative example">
         <small>Fictional example &nbsp; / &nbsp; A daily reward</small>
         <p>Suppose a player taps Claim twice. On PC they receive one reward, as expected. On Android the tester can’t sign in. I’d record a pass on PC and mark Android as blocked until we can run the check.</p>
@@ -514,11 +523,11 @@
 <div class="bench"><div class="choices" role="group" aria-label="Tool case studies">
 <button aria-pressed="true">Pack QA Checker</button><button aria-pressed="false">Shop imports</button><button aria-pressed="false">Gacha simulator</button><button aria-pressed="false">AI Food Assistant</button><button aria-pressed="false" aria-controls="design-references">Design references</button><button aria-pressed="false">SQL investigations</button><button aria-pressed="false" aria-controls="tempo">Tempo · Chess training</button></div>
 <div class="cases">
-<article><small>Local pilot · Python &amp; TypeScript</small><h4>Is the pack wrong, or is the screenshot unreadable?</h4><p>Testers compare a spec with shop listings, reward data and receipts. A blurry quantity can produce a false alarm.</p><p>I defined the comparison rules and used AI to help implement them. A blurry receipt needs another capture. A clear shortfall needs a defect report. I asked for a way to reopen a check when late evidence arrived. Excel remained the approval record.</p>
+<article id="pack-check"><small>Local pilot · Python &amp; TypeScript</small><h4>Is the pack wrong, or is the screenshot unreadable?</h4><p>Testers compare a spec with shop listings, reward data and receipts. A blurry quantity can produce a false alarm.</p><p>I defined the comparison rules and used AI to help implement them. A blurry receipt needs another capture. A clear shortfall needs a defect report. I asked for a way to reopen a check when late evidence arrived. Excel remained the approval record.</p>
 <div class="example"><label for="quantity">Simulated receipt · Expected quantity of 10</label><select id="quantity"><option value="unknown">Unreadable receipt</option><option value="fail">Receipt shows 8</option><option value="pass">Receipt shows 10</option></select><output for="quantity" aria-live="polite">Unverifiable · Request a clearer receipt.</output></div></article>
-<article hidden><small>Team workflow · Mobile MMORPG</small><h4>Preparing a whole shop update</h4><p>The same shop workflow had a second bottleneck. Staff retyped every listing. I shifted the focus from checking screenshots to validating spreadsheet rows before a batch import, with AI support for implementation. I defined the checks, reviewed the converted rows and flagged unusual prices or promotion dates for the planner.</p><div class="metric">10–15 min <span>to</span> ~2 min</div><p>Preparation time per product, as reported by the team lead. The team continued adapting the workflow after my transfer.</p></article>
-<article hidden><small>AI workflow assignment · JavaScript</small><h4>How unlucky can a player get?</h4><p>A published drop rate hides how long some players wait. I worked with Claude to build a Monte Carlo simulator with soft and hard pity, budget limits and percentile comparisons.</p><p>To isolate the effect of soft pity, I corrected a comparison that also changed the hard guarantee. I split the export into seven tables so each could be filtered separately. The results describe simulated pulls.</p><a class="primary" href="media/gacha.html" target="_blank" rel="noopener">Open simulator</a></article>
-<article hidden><small>Practice project · JavaScript · Thai demo</small><h4>Picking dinner for a team of twelve</h4><p>A popular restaurant can be too far away or a poor fit for a group. I built an AI-assisted prototype that ranks Ari restaurants across six criteria, including cost, distance and group suitability.</p><p>The search box uses keyword rules and filters over saved data. Group suitability is an estimate. The team still needs to confirm seating.</p><a class="primary" href="media/dinner.html" target="_blank" rel="noopener">Open dinner finder</a></article>
+<article hidden id="shop-imports"><small>Team workflow · Mobile MMORPG</small><h4>Preparing a whole shop update</h4><p>The same shop workflow had a second bottleneck. Staff retyped every listing. I shifted the focus from checking screenshots to validating spreadsheet rows before a batch import, with AI support for implementation. I defined the checks, reviewed the converted rows and flagged unusual prices or promotion dates for the planner.</p><div class="metric">10–15 min <span>to</span> ~2 min</div><p>Preparation time per product, as reported by the team lead. The team continued adapting the workflow after my transfer.</p></article>
+<article hidden id="gacha-study"><small>AI workflow assignment · JavaScript</small><h4>How unlucky can a player get?</h4><p>A published drop rate hides how long some players wait. I worked with Claude to build a Monte Carlo simulator with soft and hard pity, budget limits and percentile comparisons.</p><p>The first comparison changed the wrong setting. I kept the guaranteed pull limit fixed and varied only soft pity. When the combined CSV was hard to filter, I split it into seven tables. The results describe simulated pulls.</p><a class="primary" href="media/gacha.html" target="_blank" rel="noopener">Open simulator</a></article>
+<article hidden id="food-study"><small>Practice project · JavaScript · Thai demo</small><h4>Picking dinner for a team of twelve</h4><p>A popular restaurant can be too far away or a poor fit for a group. I built an AI-assisted prototype that ranks Ari restaurants across six criteria, including cost, distance and group suitability.</p><p>The search box uses keyword rules and filters over saved data. Group suitability is an estimate. The team still needs to confirm seating.</p><a class="primary" href="media/dinner.html" target="_blank" rel="noopener">Open dinner finder</a></article>
 <article hidden id="design-references"><small>AI-assisted design documentation</small>
 <h4>What does the team need to check?</h4>
 <p>A reviewer following a quest had to switch between a floor plan, dialogue and a rules document. I defined what to connect, used AI to help build the reference pages and checked them against the design notes.</p>
@@ -532,7 +541,7 @@
 <details><summary>Bilingual design library</summary><p>Design notes, visual references and proposed mechanics were scattered across drafts. I grouped them in a bilingual reader and kept open questions separate from agreed rules.</p></details>
 <details><summary>Boss mechanics</summary><p>I organized the cues, player responses and visual references for several boss encounters. This made it possible to trace a mechanic from the fight that introduces it to the final fight that combines it with others.</p></details>
 </div></article>
-<article hidden><small>Live operations · SQL &amp; Codex</small><h4>Following a missing purchase</h4><p>A player reported paying for an item that never arrived. I used Codex to help draft SQL queries, compared purchase and delivery records, and prepared the evidence for senior review.</p><p>The decision on compensation stayed with the responsible team.</p></article>
+<article hidden id="sql-study"><small>Live operations · SQL &amp; Codex</small><h4>Following a missing purchase</h4><p>A player reported paying for an item that never arrived. I used Codex to help draft SQL queries, compared purchase and delivery records, and prepared the evidence for senior review.</p><p>The decision on compensation stayed with the responsible team.</p></article>
 <article id="tempo" hidden>
 <small>Tempo · Personal prototype</small>
 <h4>How much should a hint reveal?</h4>
@@ -546,7 +555,7 @@
 </section>
 <section data-area="qa games" id="operations">
 <div class="kicker">Research &amp; live operations</div><h3>Player investigations</h3>
-<div class="pair"><div><h4>A crash that took two skills</h4><p>Each upgrade passed in isolation. During maintenance I noticed a delayed crash and raised the risk while investigating. It took both upgrades together to reproduce it. I added the combination to every patch’s regression checklist.</p></div>
+<div class="pair"><div><h4>What the patch checklist missed</h4><p>A player could upgrade two skills together, even though our tests treated the skills separately. I added that combination to the regression checklist after reproducing a delayed crash.</p><a class="qc-link" href="#patch-regression">Compare the two tests</a></div>
 <div><h4>Why change heroes?</h4><p>During a month of prelaunch research on a party-based mobile RPG, I changed healers and team compositions to study progression stalls, idle play and consecutive boss fights. I proposed catch-up experience and clearer pack descriptions for Thai players.</p></div></div>
 <details id="shop-check"><summary>Playwright · A missing listing and a wrong quantity</summary>
 <div class="pair study-pair"><div><h4>What can we actually verify?</h4><p>I specified read-only checks that compared shop listings with the planning team’s requests. If a page couldn’t be read, the tester needed to restore access first. The pilot stopped before purchase.</p>
@@ -563,14 +572,35 @@
 <div><b>Game studio</b><p>Game QA &amp; customer support</p><p>Investigated gameplay defects with developers and designers, suggested balance changes and followed up on support tickets.</p></div>
 <div><b>Freelance</b><p>Playtester</p><p>Evaluated the first-time experience of an extraction game over two days and documented UX observations in Google Sheets.</p></div>
 </div>
-<div id="ai-workflows" aria-labelledby="ai-title" role="region"><div class="kicker">Design &amp; QA practice</div><h3 id="ai-title" lang="en">Excellent use of AI</h3><p class="ai-intro">I set the rules for each task, then check the results against the original design or test case.</p><ol class="ai-list">
-<li><div><h4 lang="en">Multi-Agent Orchestration &amp; Custom Skills</h4><p>I assigned design, planning and playtest review to different agents. I set the brief and decided which changes to keep.</p><a href="#skills">Encounter examples</a></div></li>
-<li><div><h4 lang="en">MCP Integration &amp; Tool Calling</h4><p>I tested party quests via MCP in an internal game environment. Technical details are confidential. In Roblox Studio, I used MCP to run playtests and review screenshots and logs.</p><a href="#farm">Co-op playtest</a></div></li>
-<li><div><h4 lang="en">Knowledge Retrieval &amp; Project Memory</h4><p>I kept decisions in a project log. For a combat review, the agent retrieved the combat notes before drafting a revision.</p><a href="#combat">Combat design</a></div></li>
-<li><div><h4 lang="en">LLM API Integration</h4><p>In Tempo, my chess trainer, I connected a language model to Stockfish analysis with AI assistance. I tested error handling with simulated API responses.</p><a href="#tempo">Chess trainer</a></div></li>
-<li><div><h4 lang="en">AI-Assisted Prototyping &amp; QA Automation</h4><p>I defined read-only shop checks for a Playwright pilot. I sent uncertain OCR readings back to a tester for review.</p><a href="#shop-check">Shop checks</a></div></li>
-<li><div><h4 lang="en">ChatGPT Sites</h4><p>I used ChatGPT Sites to link quest steps to locations on a map. I checked the prototype against the team’s design notes.</p><a href="#design-references">Quest reference</a></div></li>
-</ol><p class="ai-training">My team at Electronics Extreme takes an AI skills test every quarter.</p></div>
+<div id="ai-workflows" aria-labelledby="ai-title" role="region"><div class="kicker">Design &amp; QA practice</div><h3 id="ai-title">How I use AI in game design and QA</h3><p class="ai-intro">I use AI to draft layouts and test ideas. I decide which rules to keep by checking the output against design notes, playtests and individual records.</p>
+<div class="placement" id="spawn-review">
+<div><small>Level design · Layout review</small>
+<h4>What does the line mean?</h4>
+<p>I marked a zone for enemies on a dungeon map. The AI treated my outline as a path and placed the group in a row. I clarified that the line marked the boundary of a spawn area and prepared a revised layout for the team.</p>
+<p class="note">Next I’d walk in from both entrances to check when the first enemy comes into view.</p>
+<a href="#combat" class="qc-link">See how I place enemy groups →</a></div>
+<figure class="spawn-fig" data-stage="0">
+<div class="controls" id="placement-views" role="group" aria-label="Compare enemy placements">
+<button aria-pressed="true">AI draft</button><button aria-pressed="false">Revised layout</button></div>
+<svg viewBox="0 0 468 192" aria-hidden="true" focusable="false">
+<defs><pattern id="spawn-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#679797" stroke-opacity=".35" stroke-width=".8"/></pattern>
+<g id="spawn-marker"><circle r="9.5" fill="#f7be68" stroke="#122f34" stroke-width="2"/><path d="M-4-3l4 3 4-3v4l-4 3-4-3z" fill="#60351c"/></g></defs>
+<path d="M6 76h40V19h146v15h64V19h166v57h40v40h-40v57H265v-15h-84v15H46v-57H6z" fill="#234c4b" stroke="#85afad" stroke-width="2" stroke-linejoin="round"/>
+<path d="M6 76h40V19h146v15h64V19h166v57h40v40h-40v57H265v-15h-84v15H46v-57H6z" fill="url(#spawn-grid)"/>
+<path d="M8 96h35m-9-9 9 9-9 9m425-9h-35m9-9-9 9 9 9" fill="none" stroke="#b7efe7" stroke-width="3" stroke-linecap="round"/>
+<rect x="94" y="52" width="280" height="87" rx="9" stroke="#9edab8" stroke-width="2" fill="#82c6a3" fill-opacity=".12" stroke-dasharray="6 4"/>
+<g class="origin-points"><use href="#spawn-marker" x="114" y="52"/><use href="#spawn-marker" x="154" y="52"/><use href="#spawn-marker" x="194" y="52"/><use href="#spawn-marker" x="234" y="52"/><use href="#spawn-marker" x="274" y="52"/><use href="#spawn-marker" x="314" y="52"/><use href="#spawn-marker" x="354" y="52"/></g>
+<g class="revision-points"><use href="#spawn-marker" x="127" y="84"/><use href="#spawn-marker" x="173" y="119"/><use href="#spawn-marker" x="195" y="74"/><use href="#spawn-marker" x="230" y="96"/><use href="#spawn-marker" x="274" y="118"/><use href="#spawn-marker" x="319" y="78"/><use href="#spawn-marker" x="344" y="111"/></g></svg>
+<p class="spawn-guide" role="status"><span>The draft placed every enemy along the outline, leaving the center empty.</span><span hidden>I changed the rule to allow spawn points throughout the marked area.</span></p>
+<figcaption>Illustration for this portfolio. Dots mark example enemy positions.</figcaption>
+</figure></div>
+<ol class="ai-list"><li><div><h4>Multi-agent workflows &amp; custom skills</h4><p>I split the work among agents for planning, design and playtest review. I used a custom skill to review design specs and made the final call on each proposed change.</p><a href="#skills">Explore encounter decisions →</a></div></li>
+<li><div><h4>MCP integration &amp; tool calling</h4><p>I used MCP for party quest tests in an internal environment. Two characters missed credit in a simulated run. I compared their logs to locate the stalled objective. The cause was still unknown.</p><a href="#party-credit">Review the quest records →</a></div></li>
+<li><div><h4>Knowledge retrieval &amp; project memory</h4><p>A new draft could bring back a rule we had already changed. I kept a log of design decisions and had the agent retrieve the relevant combat notes before drafting revisions.</p><a href="#combat">See the attack revision →</a></div></li>
+<li><div><h4>Language model API integration</h4><p>In Tempo, my chess trainer, I used a language model to explain Stockfish analysis. I simulated API failures to check that the app gave different advice for an invalid key and depleted credits.</p><a href="#tempo">See the chess trainer →</a></div></li>
+<li><div><h4>AI-assisted prototyping &amp; QA automation</h4><p>I used AI to help implement read-only shop checks. I sent unclear OCR results back to a tester and treated inaccessible listings as blocked. That kept both cases separate from confirmed defects.</p><a href="#shop-check">Inspect sample results →</a></div></li>
+<li><div><h4>ChatGPT Sites</h4><p>Reviewing a quest meant switching between maps and notes. I used ChatGPT Sites to connect each step to the right location, then verified the links and completion rules against the team’s notes.</p><a href="#design-references">Explore the quest reference →</a></div></li>
+</ol><p class="ai-training">My team at Electronics Extreme holds quarterly AI skills assessments.</p></div>
 <details class="more-projects" id="more-projects">
 <summary>Side projects &amp; university coursework</summary>
 <div class="pair">
@@ -593,7 +623,7 @@
 </section></main>
 <footer class="sky" id="contact"><div class="wrap"><div class="kicker">Ayutthaya, Thailand · Bangkok or remote</div><h2>Let’s talk games.</h2>
 <a href="mailto:phongphan.pets@gmail.com">phongphan.pets@gmail.com</a>
-<div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf?v=12ea64a1b9" download>Game design résumé</a><a href="Phongphan_QA_Resume.pdf?v=56921f5b33" download>QA résumé</a><a href="Phongphan_EXE_CV.pdf?v=48c699fec5" download>CV</a><a href="Phongphan_Portfolio.pdf?v=53a75cea4a" download>Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
+<div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf?v=871034c4c5b8" download target="_blank" rel="noopener">Game design résumé</a><a href="Phongphan_QA_Resume.pdf?v=7033a3946c05" download target="_blank" rel="noopener">QA résumé</a><a href="Phongphan_CV.pdf?v=8f8560d5bf31" download target="_blank" rel="noopener">CV</a><a href="Phongphan_Portfolio.pdf?v=5599e0fdc671" download target="_blank" rel="noopener">Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
 <dialog aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Close">×</button></form><h4 id="modalTitle">Download PDFs</h4><p class="note">Choose a résumé for the role, the full CV or the illustrated portfolio.</p><div id="downloads"></div></dialog>
-<script src="portfolio.js?v=20570bddca"></script><script data-edition="index" src="language.js?v=7560318aab"></script></body></html>
+<script src="portfolio.js?v=be1824550ad9"></script><script data-edition="index" src="language.js?v=418458046aba"></script></body></html>
 

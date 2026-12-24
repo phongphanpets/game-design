@@ -93,7 +93,9 @@ footer{padding:36px 0 70px;border-top:2px solid var(--ink);margin-top:24px;font-
 .srclist{list-style:none;display:grid;gap:8px;font-size:14.5px}
 .srclist a{color:var(--accent2);font-weight:600}.srclist a.ph{color:var(--accent);text-decoration:underline dashed}
 @media(max-width:700px){.toolgrid{grid-template-columns:1fr 1fr}}
-</style><link rel="stylesheet" href="../language.css?v=e24510efb2">
+.askrow input{min-width:0}.controls select{max-width:100%}
+@media(max-width:390px){.askwrap{padding:16px}.askrow{flex-wrap:wrap}.askrow input{flex-basis:100%}.askrow button{width:100%}}
+</style><link rel="stylesheet" href="../language.css?v=e24510efb2e5">
 </head>
 <body data-portfolio="index.html">
 <header class="hero"><div class="wrap">
@@ -277,7 +279,7 @@ function renderTable(){
     return `<tr class="${d._rk<=3?'top':''}"><td class="rankcell">${d._rk}</td>
       <td class="name">${d.name}${flag}${hrf}</td><td class="cat">${d.cat}</td>
       <td>${d.rating.toFixed(1)}</td><td>${d.revs.toLocaleString()}</td><td><span class="pill">${d.tier}</span> ฿${d.price}</td>
-      <td>${d.dist}</td><td>${d.noise}</td><td class="confcell">${d.conf}%</td>
+      <td>${d.dist}</td><td>${Number.isNaN(d.noise)?"—":d.noise}</td><td class="confcell">${d.conf}%</td>
       <td><span class="riskpill ${d.risk}">${d.risk.toUpperCase()}</span></td>
       <td><div class="totbar"><div class="t"><div class="f" style="width:${w}%"></div></div><b>${d.total}</b></div></td></tr>`;}).join('');
 }
@@ -348,4 +350,4 @@ document.querySelectorAll('.samp').forEach(s=>s.addEventListener('click',()=>{do
 
 renderAll();
 </script>
-<script data-edition="dinner" src="../language.js?v=7560318aab"></script></body></html>
+<script data-edition="dinner" src="../language.js?v=418458046aba"></script></body></html>
