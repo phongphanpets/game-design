@@ -31,6 +31,8 @@ const filters=all('.filters button');
 function showWork(type){
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));
   picks.hidden=type!=='highlights';
+  $('.featured-title').hidden=$('.all-link').hidden=picks.hidden;
+  $('.work-title').hidden=$('.filters').hidden=!picks.hidden;
   all('[data-area]').forEach(s=>{
     s.hidden=type!=='all'&&!s.dataset.area.split(' ').includes(type);
     if(s.hidden)s.querySelectorAll('video').forEach(v=>v.pause());
@@ -81,19 +83,23 @@ function reveal(hash){
     requestAnimationFrame(()=>{if(isPick(location.hash))$('#work').scrollIntoView({block:'start'})});
     return;
   }
-  if(!hash||hash==='#work'||hash==='#home')showWork('all');
+  if(!hash||hash==='#intro'||hash==='#home')showPick(pickPanels[0].id);
+  if(hash==='#work')showWork('all');
   const target=document.getElementById(hash.slice(1));
   if(!target)return;
-  if(target.closest('section[hidden]'))showWork('all');
+  if(target.closest('[data-area][hidden]'))showWork('all');
   if(target.matches('.cases article')){
     const index=all('.cases article').indexOf(target);
     all('.choices button').forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
     all('.cases article').forEach((item,i)=>item.hidden=index!==i);
     requestAnimationFrame(()=>{if(location.hash===hash)target.scrollIntoView({block:'start'})});
   }
-  const fold=target.closest('details');
-  if(fold)fold.open=true;
-  if(target.tagName==='DETAILS')target.open=true;
+  const panel=target.closest('.pick-panel');
+  if(panel && (panel.hidden || picks.hidden))showPick(panel.id);
+  if(hash==='#route-choice')$('#hub-views button:last-child').click();
+  for(let parent=target; parent; parent=parent.parentElement){
+    if(parent.tagName==='DETAILS')parent.open=true;
+  }
 }
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>reveal(a.hash)));
 window.addEventListener('hashchange',()=>reveal(location.hash));
@@ -169,11 +175,14 @@ $('#report').onclick=()=>{
 $('#hub-reset').onclick=()=>{party=makeParty();$('.players button').click()};
 renderHub();
 group('#hub-views',i=>{
-  $('.blockout-frame').dataset.view=['all','west','east'][i];
+  $('.blockout-frame').hidden=i===3;
+  $('#route-choice').hidden=i!==3;
+  $('.blockout-frame').dataset.view=['all','west','east','all'][i];
   $('#hub-caption').textContent=[
     'The central crossing links the two wings. Follow the stairs from the lower blue paths to the raised platforms.',
     'West wing · The stairs break up the long outer path. From the lower court, can a player see the next landing?',
-    'East wing · Two sets of stairs connect the outer route to the upper room. Which approach would a returning player notice first?'
+    'East wing · Two sets of stairs connect the outer route to the upper room. Which approach would a returning player notice first?',
+      'Route sketch for the portfolio. I would time both paths and check when each player first sees an enemy.'
   ][i];
 });
 group('.steps',i=>{
@@ -328,4 +337,5 @@ group('#placement-views',i=>{
   all('.spawn-guide span').forEach((node,k)=>node.hidden=i!==k);
 });
 
+showPick(pickPanels[0].id);
 reveal(location.hash);

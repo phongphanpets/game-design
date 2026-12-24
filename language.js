@@ -5,6 +5,204 @@ const data={"index":[["Explore Phongphan’s multiplayer quest rules, dungeon la
 const table=new Map([...data.extra,...data[page]]);
 const root=document.documentElement;
 const main=page==='index';
+if(main)for(const [en,th] of [
+ [
+  "Phongphan Phetsrimoung | Game Designer",
+  "Phongphan Phetsrimoung | นักออกแบบเกม"
+ ],
+ [
+  "I’m Por, a game designer focused on multiplayer RPGs. Try my party quest, explore seven boss encounters and see how I test co-op systems.",
+  "ผมปอ นักออกแบบเกมที่สนใจเกม RPG แบบเล่นเป็นทีม ลองเล่นเดโมเควสต์ ดูสกิลบอส 7 แบบ และวิธีที่ผมทดสอบระบบการเล่นร่วมกัน"
+ ],
+ [
+  "Game design",
+  "ออกแบบเกม"
+ ],
+ [
+  "Projects",
+  "ผลงาน"
+ ],
+ [
+  "Playtesting",
+  "ทดสอบเกม"
+ ],
+ [
+  "Experience",
+  "ประสบการณ์"
+ ],
+ [
+  "Hi, I’m",
+  "สวัสดีครับ ผม"
+ ],
+ [
+  "Por.",
+  "ปอ"
+ ],
+ [
+  "I design dungeons, quests and boss fights for multiplayer RPGs. In game QA, I test what happens when friends play at different speeds.",
+  "ผมออกแบบดันเจี้ยน เควสต์ และกลไกบอสในเกม RPG ที่เล่นเป็นทีม ส่วนงาน QA ผมทดสอบว่าเกิดอะไรขึ้นเมื่อเพื่อนในปาร์ตี้เล่นเร็วช้าต่างกัน"
+ ],
+ [
+  "My friend unlocked the gate. Can I follow, or do I still have a quest to finish?",
+  "เพื่อนเปิดประตูได้แล้ว ผมเดินตามไปได้เลยไหม หรือต้องส่งเควสต์ก่อน"
+ ],
+ [
+  "Game Designer",
+  "นักออกแบบเกม"
+ ],
+ [
+  "Play the quest",
+  "ลองเล่นเควสต์"
+ ],
+ [
+  "Selected work",
+  "ผลงานที่เลือกมา"
+ ],
+ [
+  "Highlights",
+  "ผลงานเด่น"
+ ],
+ [
+  "View all work",
+  "ดูผลงานทั้งหมด"
+ ],
+ [
+  "Route choice",
+  "ทางลัดและทางอ้อม"
+ ],
+ [
+  "Two paths split at the courtyard. The gold shortcut crosses the middle and the green route loops around it.",
+  "เส้นทางแยกที่ลานกลาง เส้นสีทองตัดผ่านลาน ส่วนเส้นสีเขียวอ้อมไปด้านนอก"
+ ],
+ [
+  "Split",
+  "แยกทาง"
+ ],
+ [
+  "Regroup",
+  "รวมทีม"
+ ],
+ [
+  "Courtyard shortcut",
+  "ทางลัดผ่านลาน"
+ ],
+ [
+  "Outer loop",
+  "ทางอ้อม"
+ ],
+ [
+  "Route sketch · Not to scale",
+  "ผังแนวคิด · ไม่อิงมาตราส่วนจริง"
+ ],
+ [
+  "Cross the court or draw enemies away?",
+  "วิ่งลัดลานหรือล่อศัตรูออกไปดี"
+ ],
+ [
+  "Take the shortcut to reach the other wing sooner. If a teammate is under pressure, lead enemies around the outside so your friend can cross.",
+  "ถ้ารีบไปอีกฝั่ง ผู้เล่นเลือกวิ่งตัดลานได้ แต่ถ้าเพื่อนกำลังโดนรุม ผู้เล่นก็เลือกวิ่งอ้อมเพื่อล่อศัตรูออกไป เปิดทางให้เพื่อนข้ามลานได้"
+ ],
+ [
+  "See how we changed the turn ↓",
+  "ดูวิธีที่ทีมปรับทางเลี้ยว ↓"
+ ],
+ [
+  "Route sketch for the portfolio. I would time both paths and check when each player first sees an enemy.",
+  "ผังจำลองสำหรับแฟ้มผลงาน ถ้าได้ทดสอบต่อ ผมจะจับเวลาทั้งสองเส้นทางและบันทึกว่าผู้เล่นเริ่มเห็นศัตรูตอนไหน"
+ ],
+ [
+  "My role",
+  "บทบาทของผม"
+ ],
+ [
+  "Dungeon blockouts, quest rules and enemy placement.",
+  "ทำบล็อกเอาต์ วางกติกาเควสต์ และกำหนดตำแหน่งศัตรู"
+ ],
+ [
+  "Teamwork",
+  "ทำงานร่วมกับทีม"
+ ],
+ [
+  "I reviewed routes and stairs with a level designer.",
+  "ผมตรวจเส้นทางและบันไดร่วมกับ Level Designer"
+ ],
+ [
+  "AI assistance",
+  "ส่วนที่ใช้ AI ช่วย"
+ ],
+ [
+  "I used AI to revise and check the layout draft.",
+  "ผมใช้ AI ช่วยปรับและตรวจผังฉบับร่าง"
+ ],
+ [
+  "Team blockout · Design draft for portfolio use only.",
+  "บล็อกเอาต์ของทีม · แบบร่างสำหรับแสดงในแฟ้มผลงานเท่านั้น"
+ ],
+ [
+  "Game and systems design · Roblox Studio and Luau",
+  "ออกแบบเกมและระบบด้วย Roblox Studio และ Luau"
+ ],
+ [
+  "My design",
+  "สิ่งที่ผมออกแบบ"
+ ],
+ [
+  "Restaurant layout, job progression and seating rules.",
+  "วางผังร้าน ออกแบบการเก็บประสบการณ์แยกตามงาน และกติกาจัดที่นั่ง"
+ ],
+ [
+  "AI helped me build the prototype and simulate 500 shifts per version.",
+  "ผมใช้ AI ช่วยพัฒนาต้นแบบและจำลองการเปิดร้านเวอร์ชันละ 500 กะ"
+ ],
+ [
+  "I let servers carry one or two plates to the same table as soon as the food is ready. The bill waits until everyone has finished eating.",
+  "ผมให้พนักงานยกอาหารไปเสิร์ฟโต๊ะเดียวกันได้ครั้งละหนึ่งหรือสองจานเมื่ออาหารพร้อม แต่จะเก็บเงินได้ก็ต่อเมื่อทุกคนในโต๊ะกินเสร็จแล้ว"
+ ],
+ [
+  "I designed seven boss skills, starting with the decision each warning asks the party to make. The illustrations use simplified timing to show how each proposal works.",
+  "ผมออกแบบสกิลบอส 7 แบบ โดยเริ่มจากสิ่งที่อยากให้ปาร์ตี้ตัดสินใจเมื่อเห็นสัญญาณเตือน ภาพประกอบชุดนี้ทำขึ้นใหม่และปรับจังหวะให้ดูง่ายเพื่ออธิบายแนวคิดที่เสนอ"
+ ],
+ [
+  "I wanted friends to be able to split up without locking each other out. Two witnesses stand on opposite sides of the hall. You can start with either one.",
+  "ผมอยากให้เพื่อนแยกกันสำรวจได้โดยไม่มีใครถูกทิ้งไว้หน้าประตู พยานสองคนอยู่คนละฝั่งของโถง จะเริ่มจากฝั่งไหนก็ได้"
+ ],
+ [
+  "Director and developer · Team thesis",
+  "ผู้กำกับและนักพัฒนาเกม · โปรเจกต์จบของทีม"
+ ],
+ [
+  "My team at Bangkok University built a 2D game in Unity for high school students. Players help people around town by matching clues to pictures, spelling words and choosing answers in context.",
+  "ทีมของผมที่มหาวิทยาลัยกรุงเทพทำเกม 2 มิติด้วย Unity สำหรับนักเรียนมัธยมปลาย ผู้เล่นช่วยคนในเมืองด้วยการจับคู่คำใบ้กับภาพ สะกดคำ และเลือกคำตอบให้เข้ากับสถานการณ์"
+ ],
+ [
+  "Game design and development · Unity horror demo",
+  "ออกแบบและพัฒนาเกม · เดโมเกมสยองขวัญใน Unity"
+ ],
+ [
+  "Testing and tools",
+  "การทดสอบและเครื่องมือ"
+ ],
+ [
+  "Testing & tools",
+  "QA และเครื่องมือ"
+ ],
+ [
+  "Playtest notes",
+  "บันทึกการทดสอบเกม"
+ ],
+ [
+  "Game QA",
+  "การตรวจคุณภาพเกม"
+ ],
+ [
+  "Tools & demos",
+  "เครื่องมือและเดโม"
+ ],
+ [
+  "How I use AI and verify the results",
+  "วิธีที่ผมใช้ AI และตรวจผลลัพธ์"
+ ]
+]) table.set(en,th);
 const storage='por.portfolio.lang.v1';
 let original=null;
 try{original=localStorage.getItem(storage)}catch{}

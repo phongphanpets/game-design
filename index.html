@@ -1,36 +1,41 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phongphan Phetsrimoung | Game Design &amp; QA</title>
-<meta name="description" content="Explore Phongphan’s multiplayer quest rules, dungeon layouts, encounters, co-op games and AI-assisted tools for game design and QA.">
-<link rel="stylesheet" href="portfolio.css?v=77629caa48cb">
+<title>Phongphan Phetsrimoung | Game Designer</title>
+<meta name="description" content="I’m Por, a game designer focused on multiplayer RPGs. Try my party quest, explore seven boss encounters and see how I test co-op systems.">
+<link rel="stylesheet" href="portfolio.css?v=71637ab3f9af">
 <link rel="stylesheet" href="language.css?v=e24510efb2e5">
 </head>
 <body id="home">
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#highlights">Skip to work</a>
 <div class="sky">
 <header class="wrap">
 <a class="logo" href="#home" aria-label="Por, home"><svg viewBox="0 0 22 22" width="38" height="38" shape-rendering="crispEdges" aria-hidden="true">
 <path fill="#f4f7ee" d="M6 12h2v-2h2V8h2V6h2V4h2V2h5v5h-2v2h-2v2h-2v2h-2v2h-2v1H9z"/>
 <path fill="#80cbcb" d="M9 13h2v-2h2V9h2V7h2V5h2V3h2v4h-2v2h-2v2h-2v2h-2v2h-2v1z"/>
 <path fill="#f7b945" d="M1 18h3v-2h2v-2H4v-2H2V9h3v2h2v2h2v2h2v2h2v3h-3v-2H8v-2H6v2H4v3H1z"/></svg>Por<span>.</span></a>
-<nav><a href="#work">Work</a><a href="#qa-paths">QA</a><a href="#tools">Tools</a><a href="#ai-workflows">AI</a><a href="#experience">Experience</a></nav>
+<nav><a href="#hub">Game design</a><a href="#highlights">Projects</a><a href="#wave-defense">Playtesting</a><a href="#experience">Experience</a></nav>
 <a class="reach" href="mailto:phongphan.pets@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
 </header>
-<div class="wrap hero">
-<div><div class="kicker">Game designer &amp; QA</div>
-<h1>Phongphan<br>Phetsrimoung<span>.</span></h1>
-<p>I design multiplayer dungeons and test what happens when friends take different routes or finish a quest at different times.</p>
-<div class="actions"><a class="primary" href="#work">Explore work</a><button class="outline" id="docs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2h7l4 4v12H4V2z M11 2v5h5 M7 10h6 M7 13h6"/></svg>Résumé &amp; CV</button></div>
+<section class="wrap hero" id="intro" aria-labelledby="intro-title">
+<div class="intro-copy">
+<div class="kicker">Game Designer</div>
+<h1 id="intro-title">Hi, I’m <span>Por.</span></h1>
+<div class="identity">Phongphan Phetsrimoung</div>
+<p>I design dungeons, quests and boss fights for multiplayer RPGs. In game QA, I test what happens when friends play at different speeds.</p>
+<p class="intro-question">My friend unlocked the gate. Can I follow, or do I still have a quest to finish?</p>
+<div class="actions"><a class="primary" href="#quest-demo"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M2 1v14l12-7z"/></svg>Play the quest</a><button class="outline" id="docs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2h7l4 4v12H4V2z M11 2v5h5 M7 10h6 M7 13h6"/></svg>Résumé &amp; CV</button></div>
 </div>
 <figure class="showcase drawing" aria-label="Project gallery">
 <a class="cover-link" href="#hub"><img id="cover" src="media/hub-blockout.png" alt="Oblique view of the two-wing hub blockout, with raised platforms and staircases. Open the design study."></a>
 <figcaption><a href="#hub" id="project" aria-live="polite"><small id="format">MMORPG · Blockout draft</small><b id="caption">Two wings, one party</b></a><div class="rail">
 <button aria-label="Previous project" data-dir="-1">‹</button><button aria-label="Next project" data-dir="1">›</button></div></figcaption>
 </figure>
-</div></div>
+</section></div>
 <main class="wrap">
-<div id="work" class="heading"><h2>Selected work</h2>
+<div id="work" class="heading"><h2 class="work-title">Selected work</h2>
+<h2 class="featured-title" hidden>Highlights</h2>
+<a class="all-link" hidden href="#work">View all work<span aria-hidden="true">→</span></a>
 <div class="filters" aria-label="Filter work" role="group"><button aria-pressed="true" data-type="all">All work</button><button type="button" data-type="highlights" aria-pressed="false" aria-controls="highlights">Highlights</button><button data-type="games" aria-pressed="false">Game design</button><button data-type="tools" aria-pressed="false">Tools</button><button data-type="qa" aria-pressed="false">QA &amp; live ops</button></div></div>
 <div id="highlights" hidden role="region" aria-label="Portfolio highlights">
 <div class="order" role="group" aria-label="Choose a highlight">
@@ -61,7 +66,7 @@
 <p class="lead">The boss marks the healer. The rest of the party has seconds to form a shield.</p>
 <p>I designed a charge that rewards stepping into danger. Each blocker reduces the damage that reaches the healer, but taking two charges in a row is risky. The party has a reason to rotate who stands in front.</p>
 <p>I also wrote a quest rule for the player who stops to read. If the party finishes an objective during dialogue, that player can still report it in the same run.</p>
-<div class="pick-links"><a class="primary" href="#skills">See 7 boss skills →</a><a href="#hub">Explore the blockout</a><a href="#party-credit">Read the party rule</a><a href="#quest-demo">Try the quest</a></div>
+<div class="pick-links"><a class="primary" href="#skills">See 7 boss skills →</a><a href="#quest-demo">Try the quest</a><a href="#hub">Explore the blockout</a><a href="#party-credit">Read the party rule</a></div>
 </div></article>
 <article class="pick-panel split spotlight" id="highlight-farm" aria-label="Farm Kitchen systems design" hidden>
 <figure><a href="#farm" aria-label="Open Farm Kitchen"><img width="1736" height="764" loading="lazy" src="FarmKitchen_V81/15_Lunch_For_Two.jpg" alt="A table of two guests on the dining terrace in Farm Kitchen."></a>
@@ -151,16 +156,45 @@
 <h3>Two wings, one party</h3>
 <p class="lead">How can friends explore different routes and still regroup for the next fight?</p></div>
 <div><p>I gave the group a shortcut across the courtyard and a longer route to draw enemies away from teammates. I marked two tight entrances, reviewed the stairs with a level designer and checked that the exported layout connected both routes.</p>
-<p class="note">Team blockout · Design draft for portfolio use only. I worked with a level designer on the routes and used AI to help revise and check the layout.</p></div>
+<p class="note">Team blockout · Design draft for portfolio use only.</p></div>
 </div>
+<dl class="byline"><div><dt>My role</dt><dd>Dungeon blockouts, quest rules and enemy placement.</dd></div><div><dt>Teamwork</dt><dd>I reviewed routes and stairs with a level designer.</dd></div><div><dt>AI assistance</dt><dd>I used AI to revise and check the layout draft.</dd></div></dl>
 <figure class="blockout-study">
 <div class="study-controls">
 <div class="controls" id="hub-views" role="group" aria-label="Inspect the hub blockout">
-<button aria-pressed="true">Blockout</button><button aria-pressed="false">West stairs</button><button aria-pressed="false">East stairs</button>
+<button aria-pressed="true">Blockout</button><button aria-pressed="false">West stairs</button><button aria-pressed="false">East stairs</button><button aria-pressed="false" aria-controls="route-choice">Route choice</button>
 </div>
 <a href="media/hub-blockout.png" target="_blank" rel="noopener">Full blockout ↗</a>
 </div>
 <a class="blockout-frame" href="media/hub-blockout.png" target="_blank" rel="noopener" aria-label="Open the full unlabelled blockout in a new tab"><img src="media/hub-blockout.png" width="2148" height="1081" alt="Angled blockout showing a central crossing, blue lower paths and stairs to raised platforms on both sides."></a>
+<div id="route-choice" hidden>
+  <div class="route-diagram">
+    <svg viewBox="0 0 460 234" role="img" aria-label="Two paths split at the courtyard. The gold shortcut crosses the middle and the green route loops around it.">
+      <defs>
+        <pattern id="route-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#80b0ab" opacity=".18"/></pattern>
+        <path id="route-arrow" d="M-7-6 1 0-7 6" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </defs>
+      <rect width="460" height="234" rx="12" fill="#102a30"/><rect width="460" height="234" rx="12" fill="url(#route-grid)"/>
+      <g fill="none" stroke-linejoin="round"><path d="M32 100H426M90 100V186H370V100" stroke="#486a6c" stroke-width="37"/>
+        <path d="M32 100H426M90 100V186H370V100" stroke="#213f44" stroke-width="32"/>
+        <path d="M32 100H426" stroke="#fff6de" stroke-width="3" stroke-dasharray="5 5"/>
+        <path d="M90 100H370" stroke="#ffce71" stroke-width="4"/>
+        <path d="M90 100V186H370V100" stroke="#75ddbf" stroke-width="4"/>
+        <g stroke="#ffce71"><use href="#route-arrow" x="191" y="100"/><use href="#route-arrow" x="281" y="100"/></g>
+        <g stroke="#75ddbf"><use href="#route-arrow" transform="translate(90 149)rotate(90)"/><use href="#route-arrow" x="193" y="186"/><use href="#route-arrow" x="281" y="186"/><use href="#route-arrow" transform="translate(370 141)rotate(-90)"/></g>
+      </g>
+      <g fill="#173236" stroke="#fff3cd" stroke-width="3"><circle cx="90" cy="100" r="10"/><circle cx="370" cy="100" r="10"/></g>
+      <g text-anchor="middle" font-size="16" font-weight="600" fill="#fff5e2"><text x="90" y="66">Split</text><text x="370" y="66">Regroup</text><text x="230" y="37" fill="#ffce71">Courtyard shortcut</text><path d="M230 48V82" stroke="#ffce71"/><text x="230" y="156" fill="#75ddbf">Outer loop</text></g>
+    </svg>
+  </div>
+  <div class="route-copy">
+    <div class="kicker">Route sketch · Not to scale</div>
+    <h4>Cross the court or draw enemies away?</h4>
+    <p>Take the shortcut to reach the other wing sooner. If a teammate is under pressure, lead enemies around the outside so your friend can cross.</p>
+    <a class="study-link" href="#layout-study">See how we changed the turn ↓</a>
+  </div>
+</div>
+
 <figcaption id="hub-caption" aria-live="polite">The central crossing links the two wings. Follow the stairs from the lower blue paths to the raised platforms.</figcaption>
 </figure>
 <div id="skills" role="region" aria-labelledby="skill-heading">
@@ -168,7 +202,7 @@
 <div><div class="kicker">MMORPG · Encounter design</div><h3 id="skill-heading">Boss skill design</h3></div>
 <strong class="portfolio-only">FOR PORTFOLIO USE ONLY</strong>
 </div>
-<p class="skill-intro">I designed each warning around a choice the party needs to make. These seven animations illustrate proposed mechanics with new artwork and simplified timing.</p>
+<p class="skill-intro">I designed seven boss skills, starting with the decision each warning asks the party to make. The illustrations use simplified timing to show how each proposal works.</p>
 <div class="skill-choices" role="group" aria-label="Select a boss skill">
 <button type="button" aria-pressed="true" aria-controls="skill-view" data-motion="media/intercept.gif" data-still="media/intercept.png">Intercept</button>
 <button type="button" aria-pressed="false" aria-controls="skill-view" data-motion="media/recover.gif" data-still="media/recover.png">Recover</button>
@@ -199,7 +233,7 @@
 </div>
 </div>
 <div class="folds">
-<details id="quest-demo"><summary>Quest demo · How does each player open the gate?</summary>
+<details id="quest-demo" open><summary>Quest demo · How does each player open the gate?</summary>
 <div class="split">
 <figure class="hub-panel" aria-label="Interactive quest diagram">
 <div class="hub-toolbar">
@@ -304,7 +338,7 @@
 <div class="quest-copy">
 <div class="kicker">Interactive example · Quest progress</div>
 <h4>One party, two quest logs</h4>
-<p>Two witnesses saw a procession break apart. They stand on opposite sides of the hall, so the party has a choice about where to start.</p>
+<p>I wanted friends to be able to split up without locking each other out. Two witnesses stand on opposite sides of the hall. You can start with either one.</p>
 <p>I made both quests available together. Each character has to report both findings to open the gate. A faster teammate can come back to help while the other player finishes.</p>
 <p class="try-guide"><strong>Try it.</strong> Visit both wings and report back. Switch to Player 2 to see what the gate checks.</p>
 <p class="note">Design draft · I rebuilt this example for the portfolio. The diagram simplifies each quest to a visit and a report.</p>
@@ -429,6 +463,7 @@
 <p class="lead">How does the gardener know what the kitchen needs?</p></div>
 <p>I designed a co-op restaurant where each player can grow food, fish, cook or serve. Before the first shift, the menu turns a recipe into a choice. Lettuce soup needs two plots of lettuce. Plant them now, or pick another job while a friend takes care of the garden.</p>
 </div>
+<dl class="byline"><div><dt>My role</dt><dd>Game and systems design · Roblox Studio and Luau</dd></div><div><dt>My design</dt><dd>Restaurant layout, job progression and seating rules.</dd></div><div><dt>AI assistance</dt><dd>AI helped me build the prototype and simulate 500 shifts per version.</dd></div></dl>
 <figure class="first-shift">
 <a href="media/first-shift.jpg" target="_blank" rel="noopener" aria-label="Open the full first shift screenshot in a new tab"><img loading="lazy" src="media/first-shift.jpg" width="1736" height="764" alt="At dusk, the opening menu suggests planting two plots. Curved beds surround the pond on the left, with a drop-off in the middle and a kitchen and dining tables on the right."></a>
 <figcaption><span><strong>Before opening · V81</strong> &nbsp; The beds, drop-off and tables are all visible from the same camera angle.</span><a href="media/first-shift.jpg" target="_blank" rel="noopener">Full restaurant view ↗</a></figcaption>
@@ -448,7 +483,7 @@
 <div class="split">
 <div><h4>One shift, four jobs</h4>
 <p>I placed the planting beds around the pond and kept the dining terrace in view. The idea is that a gardener can spot a queue and switch to serving without losing gardening experience.</p>
-<p>I let servers carry one or two plates to the same table as soon as the food is ready. The bill waits until everyone has finished eating. I directed the layout and rules, reviewed playtests and used AI to help implement the prototype in Roblox Studio.</p>
+<p>I let servers carry one or two plates to the same table as soon as the food is ready. The bill waits until everyone has finished eating.</p>
 <details><summary>What I’d test next</summary><p>When storage fills up, does the gardener notice the guests and go help? I’d time how long it takes to pick another job and note whether a teammate has to ask.</p></details>
 <details id="progression"><summary>Progression · Why switch jobs mid-shift?</summary>
 <p>I separated experience by job so the gardener can help serve a table without losing progress in the garden. A good shift earns the team a bonus. That gives a specialist a reason to notice the queue.</p>
@@ -462,10 +497,10 @@
 <section data-area="games" class="split" id="thesis">
 <figure><video muted playsinline controls preload="metadata" poster="words.jpg" src="The_Happy_Words_Thesis_480p.mp4" aria-label="The Happy Words demo"></video>
 <div class="controls" id="chapters"><button data-time="112">Pictures</button><button data-time="144">Word Scramble</button><button data-time="176">Choices</button></div><figcaption>Jump to a puzzle · Student demo with Thai captions · 4:33</figcaption></figure>
-<div><div class="kicker">Bangkok University · Team thesis</div><h3>The Happy Words</h3><p class="lead">A reason to use a new word.</p><p>As director and game developer, I worked with my team on a 2D Unity game for high school students. Players help people around town by matching clues to pictures, spelling words with letter tiles and choosing answers in context.</p><p><strong>I designed and coded Word Scramble.</strong> Players arrange shuffled letter tiles to spell the word they need.</p><p>Hints give a stuck player another way into the puzzle. A notebook keeps vocabulary and play history available for review.</p></div></section>
+<div><div class="kicker">Director and developer · Team thesis</div><h3>The Happy Words</h3><p class="lead">A reason to use a new word.</p><p>My team at Bangkok University built a 2D game in Unity for high school students. Players help people around town by matching clues to pictures, spelling words and choosing answers in context.</p><p><strong>I designed and coded Word Scramble.</strong> Players arrange shuffled letter tiles to spell the word they need.</p><p>Hints give a stuck player another way into the puzzle. A notebook keeps vocabulary and play history available for review.</p></div></section>
 <section id="chocolate" data-area="games" class="split">
 <div>
-  <div class="kicker">Unity · Four-scene horror demo</div>
+  <div class="kicker">Game design and development · Unity horror demo</div>
   <h3>Chocolate</h3>
   <p class="lead">How can a sound change the player’s next move?</p>
   <p>I designed and built this four-scene demo in Unity. I handled every part of development except the artwork.</p>
@@ -489,6 +524,27 @@
   <figcaption>Sequence diagram based on my Unity scripts.</figcaption>
 </figure>
 </section>
+<div class="other-work" data-area="games">
+<details class="more-projects" id="more-projects">
+<summary>Side projects &amp; university coursework</summary>
+<div class="pair">
+  <div>
+    <h4>Games &amp; coursework</h4>
+    <p><b>The Happy Words · Team thesis</b><br>I designed and coded the <a href="#thesis">Word Scramble puzzle</a> in our Unity game.</p>
+    <p><b>Chocolate · Unity horror demo</b><br><a href="#chocolate">How I used sound and objectives across four scenes</a></p>
+    <p><b>Bangkok University · Coursework</b><br>Network Project and Unity exercises in A* pathfinding and waypoint navigation.</p>
+  </div>
+  <div>
+    <h4>Creative &amp; technical side projects</h4>
+    <p><b>Echoes Within Story / EWS Studio</b><br>I recorded narration and compared different opening cuts to decide how to introduce a story.</p>
+    <p><b>Spotify Data Visualization</b><br>I explored year-by-year listening patterns using HTML cards.</p>
+    <p><b>Creator tools</b><br>I adjusted the layout of an OBS stream overlay and outlined requirements for a VTuber donation system.</p>
+    <p><b>Visual studies</b><br>AI-assisted Blender modeling studies and video editing experiments with Premiere Pro and DaVinci Resolve.</p>
+  </div>
+</div>
+</details>
+<details><summary>University projects &amp; player analysis</summary><div class="pair"><figure><img loading="lazy" src="media/jet.jpg" alt="Jet fighter model in the Maya viewport"><figcaption>Jet fighter modeling · Autodesk Maya</figcaption></figure><div><h4>Bangkok University</h4><p>B.Sc. in Games and Interactive Media · Second-class honors. Earlier studies included a first-person horror scene, a 2D platformer and split-screen gameplay.</p><p>I streamed MMORPG raids and timed dungeons, using logs and simulations to study builds. In tactical shooters I look at team composition and alternate attack routes before drawing conclusions from defender win rates.</p></div></div></details>
+</div>
 <section id="checklist" data-area="qa tools" aria-labelledby="check-title">
   <div class="check-story">
     <div>
@@ -566,6 +622,41 @@
 <figcaption>Playwright read three local test pages. An unavailable listing has no observed quantity, so the check remains blocked.</figcaption>
 </figure></div></details>
 <details><summary>Shop coverage, support &amp; combat feedback</summary><p>A fashion shop appeared outside the announced patch scope. That incident raised a coverage question for me. What can a player buy today that the release notes don’t mention?</p><p>In a separate high-damage report I compared footage with possible builds and asked the planner to confirm the interaction. During a blind archer playtest I also logged resource visibility and downtime between attacks.</p></details></section>
+<aside class="practice" aria-label="Testing and tools">
+<div class="practice-top"><h2>Testing &amp; tools</h2>
+<div class="practice-links"><a href="#wave-defense">Playtest notes</a><a href="#qa-paths">Game QA</a><a href="#tools">Tools &amp; demos</a></div></div>
+<details id="ai-practice"><summary>How I use AI and verify the results</summary>
+<div id="ai-workflows" aria-labelledby="ai-title" role="region"><div class="kicker">Design &amp; QA practice</div><h3 id="ai-title">How I use AI in game design and QA</h3><p class="ai-intro">I use AI to draft layouts and test ideas. I decide which rules to keep by checking the output against design notes, playtests and individual records.</p>
+<div class="placement" id="spawn-review">
+<div><small>Level design · Layout review</small>
+<h4>What does the line mean?</h4>
+<p>I marked a zone for enemies on a dungeon map. The AI treated my outline as a path and placed the group in a row. I clarified that the line marked the boundary of a spawn area and prepared a revised layout for the team.</p>
+<p class="note">Next I’d walk in from both entrances to check when the first enemy comes into view.</p>
+<a href="#combat" class="qc-link">See how I place enemy groups →</a></div>
+<figure class="spawn-fig" data-stage="0">
+<div class="controls" id="placement-views" role="group" aria-label="Compare enemy placements">
+<button aria-pressed="true">AI draft</button><button aria-pressed="false">Revised layout</button></div>
+<svg viewBox="0 0 468 192" aria-hidden="true" focusable="false">
+<defs><pattern id="spawn-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#679797" stroke-opacity=".35" stroke-width=".8"/></pattern>
+<g id="spawn-marker"><circle r="9.5" fill="#f7be68" stroke="#122f34" stroke-width="2"/><path d="M-4-3l4 3 4-3v4l-4 3-4-3z" fill="#60351c"/></g></defs>
+<path d="M6 76h40V19h146v15h64V19h166v57h40v40h-40v57H265v-15h-84v15H46v-57H6z" fill="#234c4b" stroke="#85afad" stroke-width="2" stroke-linejoin="round"/>
+<path d="M6 76h40V19h146v15h64V19h166v57h40v40h-40v57H265v-15h-84v15H46v-57H6z" fill="url(#spawn-grid)"/>
+<path d="M8 96h35m-9-9 9 9-9 9m425-9h-35m9-9-9 9 9 9" fill="none" stroke="#b7efe7" stroke-width="3" stroke-linecap="round"/>
+<rect x="94" y="52" width="280" height="87" rx="9" stroke="#9edab8" stroke-width="2" fill="#82c6a3" fill-opacity=".12" stroke-dasharray="6 4"/>
+<g class="origin-points"><use href="#spawn-marker" x="114" y="52"/><use href="#spawn-marker" x="154" y="52"/><use href="#spawn-marker" x="194" y="52"/><use href="#spawn-marker" x="234" y="52"/><use href="#spawn-marker" x="274" y="52"/><use href="#spawn-marker" x="314" y="52"/><use href="#spawn-marker" x="354" y="52"/></g>
+<g class="revision-points"><use href="#spawn-marker" x="127" y="84"/><use href="#spawn-marker" x="173" y="119"/><use href="#spawn-marker" x="195" y="74"/><use href="#spawn-marker" x="230" y="96"/><use href="#spawn-marker" x="274" y="118"/><use href="#spawn-marker" x="319" y="78"/><use href="#spawn-marker" x="344" y="111"/></g></svg>
+<p class="spawn-guide" role="status"><span>The draft placed every enemy along the outline, leaving the center empty.</span><span hidden>I changed the rule to allow spawn points throughout the marked area.</span></p>
+<figcaption>Illustration for this portfolio. Dots mark example enemy positions.</figcaption>
+</figure></div>
+<ol class="ai-list"><li><div><h4>Multi-agent workflows &amp; custom skills</h4><p>I split the work among agents for planning, design and playtest review. I used a custom skill to review design specs and made the final call on each proposed change.</p><a href="#skills">Explore encounter decisions →</a></div></li>
+<li><div><h4>MCP integration &amp; tool calling</h4><p>I used MCP for party quest tests in an internal environment. Two characters missed credit in a simulated run. I compared their logs to locate the stalled objective. The cause was still unknown.</p><a href="#party-credit">Review the quest records →</a></div></li>
+<li><div><h4>Knowledge retrieval &amp; project memory</h4><p>A new draft could bring back a rule we had already changed. I kept a log of design decisions and had the agent retrieve the relevant combat notes before drafting revisions.</p><a href="#combat">See the attack revision →</a></div></li>
+<li><div><h4>Language model API integration</h4><p>In Tempo, my chess trainer, I used a language model to explain Stockfish analysis. I simulated API failures to check that the app gave different advice for an invalid key and depleted credits.</p><a href="#tempo">See the chess trainer →</a></div></li>
+<li><div><h4>AI-assisted prototyping &amp; QA automation</h4><p>I used AI to help implement read-only shop checks. I sent unclear OCR results back to a tester and treated inaccessible listings as blocked. That kept both cases separate from confirmed defects.</p><a href="#shop-check">Inspect sample results →</a></div></li>
+<li><div><h4>ChatGPT Sites</h4><p>Reviewing a quest meant switching between maps and notes. I used ChatGPT Sites to connect each step to the right location, then verified the links and completion rules against the team’s notes.</p><a href="#design-references">Explore the quest reference →</a></div></li>
+</ol><p class="ai-training">My team at Electronics Extreme holds quarterly AI skills assessments.</p></div>
+</details>
+</aside>
 <section id="experience" aria-labelledby="xp-title"><div class="kicker">Work history</div><h3 id="xp-title">Project experience</h3>
 <div id="project-experience">
 <div class="xp-employer"><div class="xp-where"><h4>Electronics Extreme <span>Co., Ltd.</span></h4><p class="xp-dates">Dec 2025 – Present</p><b class="xp-role">Game Master</b><a class="xp-study" href="#hub"><img loading="lazy" src="media/hub-blockout.png" width="2148" height="1081" alt=""><span>View the blockout</span></a></div>
@@ -596,58 +687,10 @@
 <p>Tested onboarding in an extraction game over two days and recorded UX feedback in Google Sheets.</p>
 </div></div>
 </div>
-<div id="ai-workflows" aria-labelledby="ai-title" role="region"><div class="kicker">Design &amp; QA practice</div><h3 id="ai-title">How I use AI in game design and QA</h3><p class="ai-intro">I use AI to draft layouts and test ideas. I decide which rules to keep by checking the output against design notes, playtests and individual records.</p>
-<div class="placement" id="spawn-review">
-<div><small>Level design · Layout review</small>
-<h4>What does the line mean?</h4>
-<p>I marked a zone for enemies on a dungeon map. The AI treated my outline as a path and placed the group in a row. I clarified that the line marked the boundary of a spawn area and prepared a revised layout for the team.</p>
-<p class="note">Next I’d walk in from both entrances to check when the first enemy comes into view.</p>
-<a href="#combat" class="qc-link">See how I place enemy groups →</a></div>
-<figure class="spawn-fig" data-stage="0">
-<div class="controls" id="placement-views" role="group" aria-label="Compare enemy placements">
-<button aria-pressed="true">AI draft</button><button aria-pressed="false">Revised layout</button></div>
-<svg viewBox="0 0 468 192" aria-hidden="true" focusable="false">
-<defs><pattern id="spawn-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#679797" stroke-opacity=".35" stroke-width=".8"/></pattern>
-<g id="spawn-marker"><circle r="9.5" fill="#f7be68" stroke="#122f34" stroke-width="2"/><path d="M-4-3l4 3 4-3v4l-4 3-4-3z" fill="#60351c"/></g></defs>
-<path d="M6 76h40V19h146v15h64V19h166v57h40v40h-40v57H265v-15h-84v15H46v-57H6z" fill="#234c4b" stroke="#85afad" stroke-width="2" stroke-linejoin="round"/>
-<path d="M6 76h40V19h146v15h64V19h166v57h40v40h-40v57H265v-15h-84v15H46v-57H6z" fill="url(#spawn-grid)"/>
-<path d="M8 96h35m-9-9 9 9-9 9m425-9h-35m9-9-9 9 9 9" fill="none" stroke="#b7efe7" stroke-width="3" stroke-linecap="round"/>
-<rect x="94" y="52" width="280" height="87" rx="9" stroke="#9edab8" stroke-width="2" fill="#82c6a3" fill-opacity=".12" stroke-dasharray="6 4"/>
-<g class="origin-points"><use href="#spawn-marker" x="114" y="52"/><use href="#spawn-marker" x="154" y="52"/><use href="#spawn-marker" x="194" y="52"/><use href="#spawn-marker" x="234" y="52"/><use href="#spawn-marker" x="274" y="52"/><use href="#spawn-marker" x="314" y="52"/><use href="#spawn-marker" x="354" y="52"/></g>
-<g class="revision-points"><use href="#spawn-marker" x="127" y="84"/><use href="#spawn-marker" x="173" y="119"/><use href="#spawn-marker" x="195" y="74"/><use href="#spawn-marker" x="230" y="96"/><use href="#spawn-marker" x="274" y="118"/><use href="#spawn-marker" x="319" y="78"/><use href="#spawn-marker" x="344" y="111"/></g></svg>
-<p class="spawn-guide" role="status"><span>The draft placed every enemy along the outline, leaving the center empty.</span><span hidden>I changed the rule to allow spawn points throughout the marked area.</span></p>
-<figcaption>Illustration for this portfolio. Dots mark example enemy positions.</figcaption>
-</figure></div>
-<ol class="ai-list"><li><div><h4>Multi-agent workflows &amp; custom skills</h4><p>I split the work among agents for planning, design and playtest review. I used a custom skill to review design specs and made the final call on each proposed change.</p><a href="#skills">Explore encounter decisions →</a></div></li>
-<li><div><h4>MCP integration &amp; tool calling</h4><p>I used MCP for party quest tests in an internal environment. Two characters missed credit in a simulated run. I compared their logs to locate the stalled objective. The cause was still unknown.</p><a href="#party-credit">Review the quest records →</a></div></li>
-<li><div><h4>Knowledge retrieval &amp; project memory</h4><p>A new draft could bring back a rule we had already changed. I kept a log of design decisions and had the agent retrieve the relevant combat notes before drafting revisions.</p><a href="#combat">See the attack revision →</a></div></li>
-<li><div><h4>Language model API integration</h4><p>In Tempo, my chess trainer, I used a language model to explain Stockfish analysis. I simulated API failures to check that the app gave different advice for an invalid key and depleted credits.</p><a href="#tempo">See the chess trainer →</a></div></li>
-<li><div><h4>AI-assisted prototyping &amp; QA automation</h4><p>I used AI to help implement read-only shop checks. I sent unclear OCR results back to a tester and treated inaccessible listings as blocked. That kept both cases separate from confirmed defects.</p><a href="#shop-check">Inspect sample results →</a></div></li>
-<li><div><h4>ChatGPT Sites</h4><p>Reviewing a quest meant switching between maps and notes. I used ChatGPT Sites to connect each step to the right location, then verified the links and completion rules against the team’s notes.</p><a href="#design-references">Explore the quest reference →</a></div></li>
-</ol><p class="ai-training">My team at Electronics Extreme holds quarterly AI skills assessments.</p></div>
-<details class="more-projects" id="more-projects">
-<summary>Side projects &amp; university coursework</summary>
-<div class="pair">
-  <div>
-    <h4>Games &amp; coursework</h4>
-    <p><b>The Happy Words · Team thesis</b><br>I designed and coded the <a href="#thesis">Word Scramble puzzle</a> in our Unity game.</p>
-    <p><b>Chocolate · Unity horror demo</b><br><a href="#chocolate">How I used sound and objectives across four scenes</a></p>
-    <p><b>Bangkok University · Coursework</b><br>Network Project and Unity exercises in A* pathfinding and waypoint navigation.</p>
-  </div>
-  <div>
-    <h4>Creative &amp; technical side projects</h4>
-    <p><b>Echoes Within Story / EWS Studio</b><br>I recorded narration and compared different opening cuts to decide how to introduce a story.</p>
-    <p><b>Spotify Data Visualization</b><br>I explored year-by-year listening patterns using HTML cards.</p>
-    <p><b>Creator tools</b><br>I adjusted the layout of an OBS stream overlay and outlined requirements for a VTuber donation system.</p>
-    <p><b>Visual studies</b><br>AI-assisted Blender modeling studies and video editing experiments with Premiere Pro and DaVinci Resolve.</p>
-  </div>
-</div>
-</details>
-<details><summary>University projects &amp; player analysis</summary><div class="pair"><figure><img loading="lazy" src="media/jet.jpg" alt="Jet fighter model in the Maya viewport"><figcaption>Jet fighter modeling · Autodesk Maya</figcaption></figure><div><h4>Bangkok University</h4><p>B.Sc. in Games and Interactive Media · Second-class honors. Earlier studies included a first-person horror scene, a 2D platformer and split-screen gameplay.</p><p>I streamed MMORPG raids and timed dungeons, using logs and simulations to study builds. In tactical shooters I look at team composition and alternate attack routes before drawing conclusions from defender win rates.</p></div></div></details>
 </section></main>
 <footer class="sky" id="contact"><div class="wrap"><div class="kicker">Ayutthaya, Thailand · Bangkok or remote</div><h2>Let’s talk games.</h2>
 <a href="mailto:phongphan.pets@gmail.com">phongphan.pets@gmail.com</a>
 <div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf?v=871034c4c5b8" download target="_blank" rel="noopener">Game design résumé</a><a href="Phongphan_QA_Resume.pdf?v=7033a3946c05" download target="_blank" rel="noopener">QA résumé</a><a href="Phongphan_CV.pdf?v=8f8560d5bf31" download target="_blank" rel="noopener">CV</a><a href="Phongphan_Portfolio.pdf?v=5599e0fdc671" download target="_blank" rel="noopener">Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
 <dialog aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Close">×</button></form><h4 id="modalTitle">Download PDFs</h4><p class="note">Choose a résumé for the role, the full CV or the illustrated portfolio.</p><div id="downloads"></div></dialog>
-<script src="portfolio.js?v=a3fe76b8112c"></script><script data-edition="index" src="language.js?v=f61f14940ba2"></script></body></html>
+<script src="portfolio.js?v=8d08f4ff0ffe"></script><script data-edition="index" src="language.js?v=2dfe7a9d92da"></script></body></html>
 
