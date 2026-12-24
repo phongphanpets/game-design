@@ -250,10 +250,3 @@ dialog{background:#faf9f4;border:0;border-radius:18px;padding:30px;color:var(--i
 .ux-levels{gap:5px}.ux-levels button{width:36px}.ux-stats li{padding-inline:7px}
 .ux-stat-title{margin-inline:7px}
 }
-
-.floor .route{fill:none;stroke:#8df2ce;stroke-width:19}
-.floor .route.two{stroke:#ffce78}
-.floor .route circle{fill:#102831}
-.mapstage{background-color:#102831}
-.blockout-frame[data-view="west"] img{transform-origin:6% 12%}
-.blockout-frame[data-view="east"] img{transform-origin:91% 82%}

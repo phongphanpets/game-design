@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quest Design, Cooperative Games &amp; QA</title>
 <meta name="description" content="Explore Phongphan’s multiplayer quest rules, dungeon layouts, encounters, co-op games and AI-assisted tools for game design and QA.">
-<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="portfolio.css?v=team1">
 </head>
 <body id="home">
 <a class="skip" href="#work">Skip to work</a>
@@ -23,8 +23,8 @@
 <div class="actions"><a class="primary" href="#work">Explore work</a><button class="outline" id="docs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2h7l4 4v12H4V2z M11 2v5h5 M7 10h6 M7 13h6"/></svg>Résumé &amp; CV</button></div>
 </div>
 <figure class="showcase drawing" aria-label="Project gallery">
-<a class="cover-link" href="#hub"><img id="cover" src="media/two-wings.svg" alt="Oblique view of the two-wing hub blockout, with raised platforms and staircases. Open the design study."></a>
-<figcaption><a href="#hub" id="project" aria-live="polite"><small id="format">MMORPG · Illustrative blockout</small><b id="caption">Two wings, one party</b></a><div class="rail">
+<a class="cover-link" href="#hub"><img id="cover" src="media/hub-blockout.png" alt="Oblique view of the two-wing hub blockout, with raised platforms and staircases. Open the design study."></a>
+<figcaption><a href="#hub" id="project" aria-live="polite"><small id="format">MMORPG · Blockout draft</small><b id="caption">Two wings, one party</b></a><div class="rail">
 <button aria-label="Previous project" data-dir="-1">‹</button><button aria-label="Next project" data-dir="1">›</button></div></figcaption>
 </figure>
 </div></div>
@@ -141,16 +141,16 @@
 <h3>Two wings, one party</h3>
 <p class="lead">How do you give a party two ways out and a reason to come back?</p></div>
 <div><p>I marked two tight approaches and asked to compare a loop around the court with a shortcut across it. The revised blockout uses straight stairs and level landings. We checked the saved layout for continuous paths. I’d still test what a player can see from each approach.</p>
-<p class="note">Portfolio reconstruction · The diagram uses a new layout to illustrate the design problem. I worked with a level designer on the original routes and used AI to help revise and check them.</p></div>
+<p class="note">Team blockout · Design draft for portfolio use only. I worked with a level designer on the routes and used AI to help revise and check the layout.</p></div>
 </div>
 <figure class="blockout-study">
 <div class="study-controls">
 <div class="controls" id="hub-views" role="group" aria-label="Inspect the hub blockout">
 <button aria-pressed="true">Blockout</button><button aria-pressed="false">West stairs</button><button aria-pressed="false">East stairs</button>
 </div>
-<a href="media/two-wings.svg" target="_blank" rel="noopener">Full image ↗</a>
+<a href="media/hub-blockout.png" target="_blank" rel="noopener">Full image ↗</a>
 </div>
-<a class="blockout-frame" href="media/two-wings.svg" target="_blank" rel="noopener" aria-label="Open the full unlabelled blockout in a new tab"><img src="media/two-wings.svg" width="1360" height="712" alt="Angled blockout showing a central crossing, blue lower paths and stairs to raised platforms on both sides."></a>
+<a class="blockout-frame" href="media/hub-blockout.png" target="_blank" rel="noopener" aria-label="Open the full unlabelled blockout in a new tab"><img src="media/hub-blockout.png" width="2148" height="1081" alt="Angled blockout showing a central crossing, blue lower paths and stairs to raised platforms on both sides."></a>
 <figcaption id="hub-caption" aria-live="polite">The central crossing links the two wings. Follow the stairs from the lower blue paths to the raised platforms.</figcaption>
 </figure>
 <div id="skills" role="region" aria-labelledby="skill-heading">
@@ -317,10 +317,17 @@
 <section data-area="games" id="dungeon">
 <div class="split">
 <div class="mapstage">
-<figure class="floor"><img src="media/route-study.svg" alt="Dungeon blockout with a central hall, paired side rooms and stairs toward the far chamber">
-<svg viewBox="0 0 800 1100" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">
-<g class="route one"><path d="M400 1005V835H162V595H400V685H635V395H400"/><circle cx="400" cy="1005" r="12"/><circle cx="400" cy="395" r="12"/></g>
-<g class="route two"><path d="M400 395V500H165V303H400V168"/><circle cx="400" cy="395" r="12"/><circle cx="400" cy="168" r="12"/></g>
+<figure class="floor"><img src="media/floor.png" alt="Dungeon blockout with a central hall, paired side rooms and stairs toward the far chamber">
+<svg viewBox="0 0 813 1132" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="route one">
+<path d="M28 603H230V643H91V775H230V817H91V865H230V981H28Z"/>
+<path d="M500 703H783V980H501V929H670V753H500Z"/>
+<path d="M452 261H705V543H452V489H671V317H488V389H452Z"/>
+</g>
+<g class="route two">
+<path d="M27 262H281V544H27ZM64 314V495H245V314Z" fill-rule="evenodd"/>
+<path d="M268 65H297L326 36H408L437 65H465V190H436V206H423V232H309V206H296V190H268Z"/>
+</g>
 </g></svg>
 </figure>
 <div class="steps" role="group" aria-label="View dungeon route"><button aria-pressed="false">Layout</button><button aria-pressed="true">First half</button><button aria-pressed="false">Second half</button></div><div class="mapnote" aria-live="polite">Explore the lower rooms, then take the east stairs.</div>
@@ -329,16 +336,16 @@
 <h3>Dungeon layout &amp; quests</h3><p class="lead">How do you invite a party to explore when the boss is straight ahead?</p>
 <p>I worked with a level designer on the stairs, sightlines and enemy groups. I wanted the landing to give players a moment to look into a side room before committing to a fight.</p>
 <p>I built blockouts in the team’s editor, handed off JSON placement data and design notes, then played the shared hub, first floor and wave defense in the client.</p>
-<p class="note">Portfolio example · The highlighted paths illustrate a possible exploration order on a new layout.</p>
+<p class="note">Design draft · Highlighted areas show the intended sequence.</p>
 </div></div>
 <div class="folds">
 <details open><summary>Level design &amp; blockout</summary><div class="pair">
-<figure id="stair"><a href="media/stairs-study.svg" target="_blank" rel="noopener" aria-label="Open full blockout study"><img loading="lazy" src="media/stairs-study.svg" alt="A side view showing the line of sight from the top landing across two flights of stairs"></a><figcaption>Portfolio study · A sightline over two flights of stairs</figcaption></figure>
+<figure id="stair"><a href="media/descent.png" target="_blank" rel="noopener" aria-label="Open full blockout study"><img loading="lazy" src="media/descent.png" alt="Top-down assembly court and side view of the descending stairs"></a><figcaption>Blockout study · Design draft · AI-assisted illustration with labels removed</figcaption></figure>
 <div><h4>Make the descent feel physical</h4><p>From the central hub, I wanted the party to see a way down. The section view lets the team check how a staircase could do that and still meet the existing entrance.</p><p>On the next floor I moved the landing into a connecting passage and reviewed proposed enemy groups. My next check would be to walk in from each entrance and compare when the first enemies come into view.</p></div></div></details>
 <details><summary>Party quests &amp; defense</summary><div class="pair"><div><h4>The party finished while I was reading</h4><p>Two characters missed credit in a simulated run. I checked the quest logs and located the stalled objective. The cause remained open. I also had to decide what to do when a player accepted a quest after the party had already finished the objective.</p></div><div><h4>Let the player report what happened</h4><p>I separated the party’s progress from each player’s turn-in. The proposed dialogue lets a late reader report a kill from the same run. A new run clears the kill record. Each character keeps their completed quests.</p><p>For the defense event I compared wave progress and timeouts across group sizes. I kept those observations separate from the quest results.</p></div></div></details>
 <details id="combat"><summary>Encounter design &amp; combat testing</summary><div class="pair"><div><h4>When should a player back off?</h4><p>After feedback on armor reduction, I proposed an elite that hits harder with each consecutive strike. Players could focus the threat, dodge or break contact. The revision passed design review. I’d next test whether players recognize the danger in time.</p><p>In separate AI-assisted combat trials, I compared deaths and time to kill. One run began with a character nearly out of health, so it was excluded from the balance comparison.</p></div>
 <div><div class="roles" role="group" aria-label="Explore enemy roles">
-<button aria-pressed="true"><img loading="lazy" src="media/read-front.svg" alt="">Front line</button><button aria-pressed="false"><img loading="lazy" src="media/read-cast.svg" alt="">Caster</button><button aria-pressed="false"><img loading="lazy" src="media/read-zone.svg" alt="">Area attack</button></div><p id="roleText" aria-live="polite">A frontal attack asks the group to read the enemy’s facing. Is there room to step aside?</p><p class="note">Illustrative attack shapes · My focus was encounter design and player response.</p></div></div></details>
+<button aria-pressed="true"><img loading="lazy" src="media/monster-frontal.png" alt="">Front line</button><button aria-pressed="false"><img loading="lazy" src="media/monster-caster.png" alt="">Caster</button><button aria-pressed="false"><img loading="lazy" src="media/monster-aoe.png" alt="">Area attack</button></div><p id="roleText" aria-live="polite">A frontal attack asks the group to read the enemy’s facing. Is there room to step aside?</p><p class="note">Team artwork · My focus was encounter design and player response.</p></div></div></details>
 <details><summary>World design &amp; enemy behavior</summary><div class="pair"><div><h4>Teaching a boss mechanic</h4><p>I wrote encounter notes for two connected areas and adapted them for the shared hub. The idea was to teach individual responses in smaller fights, then combine them in a final encounter.</p><p>In a desert zone, I worked on character sheets for regular enemies, describing attack cues, recovery windows and counters within the available 2D animations.</p></div><div><h4>Giving an underwater quest a cause</h4><p>For an underwater region, I reviewed how creatures compete for food and territory. If a food source disappears upstream, who feels it first? I used that question to revise the food web and the order in which players discover the conflict.</p><p class="note">Worldbuilding and quest proposals · Design review</p><a class="see-notes" href="#design-references">Explore the design references</a></div></div></details>
 </div></section>
 <section data-area="games" id="farm">
@@ -426,5 +433,5 @@
 <a href="mailto:phongphan.pets@gmail.com">phongphan.pets@gmail.com</a>
 <div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf" download>Game design résumé</a><a href="Phongphan_QA_Resume.pdf" download>QA résumé</a><a href="Phongphan_EXE_CV.pdf" download>CV</a><a href="Phongphan_Portfolio.pdf" download>Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
 <dialog aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Close">×</button></form><h4 id="modalTitle">Download PDFs</h4><p class="note">Choose a résumé for the role, the full CV or the illustrated portfolio.</p><div id="downloads"></div></dialog>
-<script src="portfolio.js"></script></body></html>
+<script src="portfolio.js?v=team1"></script></body></html>
 

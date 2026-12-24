@@ -8,9 +8,9 @@ function group(selector, update) {
   });
 }
 const slides=[
- ['media/two-wings.svg','Two wings, one party','MMORPG · Illustrative blockout','#hub','Oblique view of the two-wing hub blockout, with raised platforms and staircases. Open the design study.'],
+ ['media/hub-blockout.png','Two wings, one party','MMORPG · Blockout draft','#hub','Oblique view of the two-wing hub blockout, with raised platforms and staircases. Open the design study.'],
  ['FarmKitchen_V81/03_Garden_Harvest.jpg','Farm Kitchen','Roblox · Playable prototype','#farm','A garden harvest beside the pond and restaurant'],
- ['media/route-study.svg','Dungeon layout & quests','Illustrative layout','#dungeon','A blockout study showing a series of side rooms around a central passage'],
+ ['media/floor.png','Dungeon layout & quests','Blockout · Design draft','#dungeon','A blockout study showing a series of side rooms around a central passage'],
  ['words.jpg','The Happy Words','Unity · Team thesis','#thesis','Student English puzzle game']
 ];
 let page=0;
