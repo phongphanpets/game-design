@@ -250,3 +250,24 @@ dialog{background:#faf9f4;border:0;border-radius:18px;padding:30px;color:var(--i
 .ux-levels{gap:5px}.ux-levels button{width:36px}.ux-stats li{padding-inline:7px}
 .ux-stat-title{margin-inline:7px}
 }
+
+/* Release checklist case study */
+.check-story{display:grid;grid-template-columns:42% 51%;gap:7%;align-items:start}
+.check-story>*{min-width:0}
+.check-story h3{text-wrap:balance}
+.check-example{margin-top:24px;border-left:3px solid #dda344;padding:4px 0 4px 20px}
+.check-example small{display:block;margin-bottom:7px}
+.check-example p{color:var(--ink)}
+#checklist-method h4{font-size:1.26rem;margin-bottom:6px}
+#checklist-method p+h4{margin-top:20px}
+.qc-cta{display:flex;align-items:center;flex-wrap:wrap;gap:13px 20px}
+.qc-link,.more-projects p b{color:#0d6154;font-weight:650}
+.qc-link{font-size:.97rem}
+.more-projects{border-top:1px solid var(--line)}
+.more-projects .pair{align-items:start}
+.more-projects p{font-size:.97rem}
+.more-projects h4{font-size:1.25rem}
+@media(max-width:810px){
+ .check-story{grid-template-columns:1fr;gap:26px}
+ .check-example{margin-top:18px;padding-left:15px}
+}

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quest Design, Cooperative Games &amp; QA</title>
 <meta name="description" content="Explore Phongphan’s multiplayer quest rules, dungeon layouts, encounters, co-op games and AI-assisted tools for game design and QA.">
-<link rel="stylesheet" href="portfolio.css?v=team1">
+<link rel="stylesheet" href="portfolio.css?v=c1f9f6a5">
 </head>
 <body id="home">
 <a class="skip" href="#work">Skip to work</a>
@@ -113,7 +113,7 @@
 <article class="pick-panel" id="qa-paths" hidden aria-label="Game QA and tools">
 <div class="qa-head">
 <div><div class="kicker">04 &nbsp; / &nbsp; Game QA · Live operations</div><h3>Testing the edge cases</h3></div>
-<a class="qa-tools" href="#tools">Jump to QA tools ↓</a>
+<div class="qc-cta"><a class="qa-tools" href="#checklist">How I planned release testing ↓</a><a class="qa-tools" href="#tools">Jump to QA tools ↓</a></div>
 </div>
 <div class="qa-case">
 <div>
@@ -384,11 +384,33 @@
 </section>
 <section data-area="games" class="split" id="thesis">
 <figure><video muted playsinline controls preload="metadata" poster="words.jpg" src="The_Happy_Words_Thesis_480p.mp4" aria-label="The Happy Words demo"></video>
-<div class="controls" id="chapters"><button data-time="112">Pictures</button><button data-time="144">Spelling</button><button data-time="176">Choices</button></div><figcaption>Jump to a puzzle · Student demo with Thai captions · 4:33</figcaption></figure>
-<div><div class="kicker">Bangkok University · Team thesis</div><h3>The Happy Words</h3><p class="lead">A reason to use a new word.</p><p>As director and game developer, I worked with my team on a 2D Unity game for high school students. Players help people around town by matching clues to pictures, spelling words with letter tiles and choosing answers in context.</p><p>Hints give a stuck player another way into the puzzle. A notebook keeps vocabulary and play history available for review.</p></div></section>
+<div class="controls" id="chapters"><button data-time="112">Pictures</button><button data-time="144">Word Scramble</button><button data-time="176">Choices</button></div><figcaption>Jump to a puzzle · Student demo with Thai captions · 4:33</figcaption></figure>
+<div><div class="kicker">Bangkok University · Team thesis</div><h3>The Happy Words</h3><p class="lead">A reason to use a new word.</p><p>As director and game developer, I worked with my team on a 2D Unity game for high school students. Players help people around town by matching clues to pictures, spelling words with letter tiles and choosing answers in context.</p><p><strong>I designed and coded Word Scramble.</strong> Players arrange shuffled letter tiles to spell the word they need.</p><p>Hints give a stuck player another way into the puzzle. A notebook keeps vocabulary and play history available for review.</p></div></section>
+<section id="checklist" data-area="qa tools" aria-labelledby="check-title">
+  <div class="check-story">
+    <div>
+      <div class="kicker">Game QA &nbsp; / &nbsp; Release planning</div>
+      <h3 id="check-title">Release checklist</h3>
+      <p>I built a shared checklist in Google Sheets and trained two testers to use it. Before each release, we needed to know which checks were still open and why.</p>
+      <aside class="check-example" aria-label="Illustrative example">
+        <small>Fictional example &nbsp; / &nbsp; A daily reward</small>
+        <p>Suppose a player taps Claim twice. On PC they receive one reward, as expected. On Android the tester can’t sign in. I’d record a pass on PC and mark Android as blocked until we can run the check.</p>
+      </aside>
+    </div>
+    <div id="checklist-method">
+      <h4>Choosing what to test</h4>
+      <p>I used spreadsheet formulas to pull the relevant cases into each update’s checklist. I put the highest risks first and included edge cases such as repeated actions, purchase limits and expired offers.</p>
+      <h4>Reading the results</h4>
+      <p>I paired each set of steps with an expected result and tracked PC, Android and iOS separately. That let us see where a feature failed, where testing was blocked and what nobody had tried yet.</p>
+      <h4>Helping developers reproduce a bug</h4>
+      <p>I documented the test environment, steps, observed behavior and how often the issue occurred. I attached supporting evidence and used translation tools when the team needed a report in another language.</p>
+    </div>
+  </div>
+</section>
 <section data-area="tools qa" id="tools">
 <div class="kicker">AI-assisted development</div><h3>Tools for design &amp; QA</h3>
 <p class="intro">I define the rules, use AI to build a working version, then check where the output could mislead a designer or tester.</p>
+<p><a class="qc-link" href="#checklist">Read about the team checklist ↑</a></p>
 <div class="bench"><div class="choices" role="group" aria-label="Tool case studies">
 <button aria-pressed="true">Pack QA Checker</button><button aria-pressed="false">Shop imports</button><button aria-pressed="false">Gacha simulator</button><button aria-pressed="false">AI Food Assistant</button><button aria-pressed="false" aria-controls="design-references">Design references</button><button aria-pressed="false">SQL investigations</button><button aria-pressed="false">Chess training</button></div>
 <div class="cases">
@@ -423,10 +445,28 @@
 <details><summary>Shop coverage, support &amp; combat feedback</summary><p>A fashion shop appeared outside the announced patch scope. That incident raised a coverage question for me. What can a player buy today that the release notes don’t mention?</p><p>In a separate high-damage report I compared footage with possible builds and asked the planner to confirm the interaction. During a blind archer playtest I also logged resource visibility and downtime between attacks.</p></details></section>
 <section id="experience"><div class="kicker">Background</div><h3>Experience</h3>
 <div class="timeline">
-<div><b>Online game publisher</b><p>Game Master · Game design assignment</p><p>Dungeon design, developer handoff and client playtests. In Tree of Savior Mobile I built the team checklist, trained two testers and covered account linking, gacha, passes, membership, webshop and server merges. I also supported a second online title.</p></div>
+<div><b>Online game publisher</b><p>Game Master · Game design assignment</p><p>Dungeon design, developer handoff and client playtests. In Tree of Savior Mobile I built the <a href="#checklist">team checklist</a>, trained two testers and covered account linking, gacha, passes, membership, webshop and server merges. I also supported a second online title.</p></div>
 <div><b>Game studio</b><p>Game QA &amp; customer support</p><p>Investigated gameplay defects with developers and designers, suggested balance changes and followed up on support tickets.</p></div>
 <div><b>Freelance</b><p>Playtester</p><p>Evaluated the first-time experience of an extraction game over two days and documented UX observations in Google Sheets.</p></div>
 </div>
+<details class="more-projects" id="more-projects">
+<summary>Side projects &amp; university coursework</summary>
+<div class="pair">
+  <div>
+    <h4>Games &amp; coursework</h4>
+    <p><b>The Happy Words · Team thesis</b><br>I designed and coded the <a href="#thesis">Word Scramble puzzle</a> in our Unity game.</p>
+    <p><b>Other games</b><br>Mirus · Side project<br>Chocolate · Horror game</p>
+    <p><b>Bangkok University · Coursework</b><br>Network Project and Unity exercises in A* pathfinding and waypoint navigation.</p>
+  </div>
+  <div>
+    <h4>Creative &amp; technical side projects</h4>
+    <p><b>Echoes Within Story / EWS Studio</b><br>I recorded narration and compared different opening cuts to decide how to introduce a story.</p>
+    <p><b>Spotify Data Visualization</b><br>I explored year-by-year listening patterns using HTML cards.</p>
+    <p><b>Creator tools</b><br>I adjusted the layout of an OBS stream overlay and outlined requirements for a VTuber donation system.</p>
+    <p><b>Visual studies</b><br>AI-assisted Blender modeling studies and video editing experiments with Premiere Pro and DaVinci Resolve.</p>
+  </div>
+</div>
+</details>
 <details><summary>University projects &amp; player analysis</summary><div class="pair"><figure><img loading="lazy" src="media/jet.jpg" alt="Jet fighter model in the Maya viewport"><figcaption>Jet fighter modeling · Autodesk Maya</figcaption></figure><div><h4>Bangkok University</h4><p>B.Sc. in Games and Interactive Media · Second-class honors. Earlier studies included a first-person horror scene, a 2D platformer and split-screen gameplay.</p><p>I streamed MMORPG raids and timed dungeons, using logs and simulations to study builds. In tactical shooters I look at team composition and alternate attack routes before drawing conclusions from defender win rates.</p></div></div></details>
 </section></main>
 <footer class="sky" id="contact"><div class="wrap"><div class="kicker">Ayutthaya, Thailand · Bangkok or remote</div><h2>Let’s talk games.</h2>
