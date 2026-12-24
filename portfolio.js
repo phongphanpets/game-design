@@ -210,7 +210,12 @@ all('[data-time]').forEach(b=>b.onclick=()=>{
 all('video').forEach(v=>v.onplay=()=>all('video').forEach(other=>{if(other!==v)other.pause()}));
 all('#documents a[download]').forEach(a=>$('#downloads').append(a.cloneNode(true)));
 $('#docs').onclick=()=>$('dialog').showModal();
-$('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()};
+$('dialog').onclick=e=>{
+  const panel=e.currentTarget;
+  if(e.target!==panel)return;
+  const bounds=panel.getBoundingClientRect();
+  if(e.clientX<bounds.left||e.clientX>=bounds.right||e.clientY<bounds.top||e.clientY>=bounds.bottom)panel.close();
+};
 
 // These diagrams have illustrative timing. Only the active study loads its GIF.
 const skillNotes=[

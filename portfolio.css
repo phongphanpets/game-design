@@ -414,3 +414,69 @@ html[data-language="th"] .xp-what :is(li,p){line-height:1.73}
  .xp-where h4{text-wrap:initial}
  .xp-study span:after{font-size:1rem}
 }
+/* Keep interactive controls easy to reach when the header wraps. */
+.sky header nav a,.xp-links a,#documents a,dialog #downloads a{display:inline-flex;align-items:center;min-height:44px}
+.sky header nav a{justify-content:center;min-width:40px}
+.sky header .reach,.sky header .logo{min-height:44px}
+.sky header.wrap .por-lang button,dialog .por-lang button,.footer-lang .por-lang button{min-width:42px;min-height:40px}
+@media(max-width:1000px){.sky header.wrap .por-lang{margin-left:0}}
+@media(min-width:761px) and (max-width:850px){
+ .sky header.wrap{gap:12px}
+ .sky header.wrap nav{gap:10px}
+ .sky header .reach{padding-inline:12px}
+}
+@media(max-width:760px){
+ .sky header.wrap{padding-block:12px 6px;row-gap:2px}
+ .sky header nav{margin-top:2px}
+ .sky .hero{padding-top:30px}
+ .xp-links{row-gap:0}
+ .xp-proj+.xp-proj{margin-top:14px}
+ .xp-links a{padding-block:6px}
+ .sky header.wrap .por-lang button{padding-inline:7px}
+ footer #documents{gap:2px 20px}
+}
+@media(max-width:355px){
+ .sky header nav a{min-width:36px}
+ .sky header .reach{padding-inline:8px}
+}
+/* Use the same image and caption area for all slides so repeated taps stay on the arrows. */
+.sky .showcase{background:#102a2a}
+.sky .showcase #cover{aspect-ratio:1.77}
+.sky .showcase figcaption{position:static;margin:0;align-items:center;gap:10px;background:#0b2122;min-height:88px;padding:12px 18px}
+.sky .showcase #project{min-width:0}
+.sky .showcase #format{display:block;color:var(--gold);font-size:.74rem;line-height:1.4;letter-spacing:.04em}
+.sky .showcase #caption{display:block;font-size:1.2rem;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.sky .showcase .rail{flex:none;gap:7px}
+.sky .showcase .rail button{min-width:44px;min-height:44px}
+@media(max-width:520px),(min-width:761px) and (max-width:990px){
+ .sky .showcase figcaption{min-height:88px;padding:10px 14px}
+ .sky .showcase #format{font-size:.7rem;letter-spacing:.02em}
+ .sky .showcase #caption{font-size:1.1rem}
+}
+@media(max-width:389px){
+ .sky .showcase figcaption{min-height:98px;padding:10px 11px;gap:6px}
+ .sky .showcase #caption{font-size:1.04rem}
+ .sky .showcase .rail{gap:5px}
+}
+/* Give form controls and tabs room on phones and touch tablets. */
+@media(max-width:1024px),(pointer:coarse){
+ .filters button,.steps button,.controls button,.players button,.hub-actions button,.restart,.choices button,.roles button,.skill-board a,#skill-play{min-height:44px}
+ .skill-board a{display:inline-flex;align-items:center}
+}
+dialog[open]{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+dialog form button{min-width:44px;min-height:44px;float:right;margin:-6px -7px 0 5px}
+dialog #downloads a{width:100%}
+@media(max-width:420px){dialog[open]{padding:20px 18px}dialog #modalTitle{font-size:1.25rem}}
+@media(max-height:480px){
+ dialog[open]{width:min(590px,94vw);max-width:94vw;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:14px 20px}
+ dialog #modalTitle{font-size:1.2rem;margin-bottom:5px}
+ dialog .note{margin:0 0 4px;line-height:1.35;font-size:.9rem}
+ dialog[open] .por-lang{margin:4px 0 8px}
+ dialog #downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;clear:both}
+ dialog #downloads a{font-size:.94rem;line-height:1.35;padding:8px 0}
+}
+@media(max-width:419px) and (max-height:480px){
+ dialog[open]{padding:12px 15px}
+ dialog #downloads{gap:0 12px}
+ dialog #downloads a{font-size:.88rem}
+}
