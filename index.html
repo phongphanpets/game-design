@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quest Design, Cooperative Games &amp; QA</title>
 <meta name="description" content="Explore Phongphan’s multiplayer quest rules, dungeon layouts, encounters, co-op games and AI-assisted tools for game design and QA.">
-<link rel="stylesheet" href="portfolio.css?v=c1f9f6a5">
+<link rel="stylesheet" href="portfolio.css?v=8944fe154f">
 </head>
 <body id="home">
 <a class="skip" href="#work">Skip to work</a>
@@ -132,7 +132,7 @@
 <div class="folds ux-more"><details><summary>Which character should load after sign-in?</summary><p>I mapped sign-in paths for new and returning players. A successful login still leaves a question when a guest profile and a linked account both have a character. I would confirm which progress should appear before writing a pass condition.</p></details>
 <details><summary>What happens at a membership threshold?</summary><p>I listed shop checks just below a points threshold and exactly on it, then considered refunds and scheduled point deductions. For a refund on the day points expire, I’d confirm which event runs first before deciding what tier the player should see.</p></details>
 <details><summary>How did the team speed up shop preparation?</summary><p>I shifted the focus from checking screenshots to validating spreadsheet rows before importing a whole batch. I defined the checks and reviewed the converted data. Our team lead reported that preparation fell from 10–15 minutes per product to about two minutes.</p></details></div>
-<div class="pick-links"><a class="primary" href="#operations">More investigations →</a><a href="#tools">Explore tools and demos</a></div>
+<div class="pick-links"><a class="primary" href="#bug-tracking">My bug-tracking proposal →</a><a href="#operations">More investigations</a><a href="#tools">Explore tools and demos</a></div>
 </article>
 </div>
 <section id="hub" data-area="games">
@@ -140,7 +140,7 @@
 <div><div class="kicker">MMORPG · Level, quest &amp; encounter design</div>
 <h3>Two wings, one party</h3>
 <p class="lead">How do you give a party two ways out and a reason to come back?</p></div>
-<div><p>I marked two tight approaches and asked to compare a loop around the court with a shortcut across it. The revised blockout uses straight stairs and level landings. We checked the saved layout for continuous paths. I’d still test what a player can see from each approach.</p>
+<div><p>A shortcut across the court gets the party back quickly. The outer loop gives players room to lead enemies away from teammates. I marked two tight entrances and worked with a level designer on the stairs and landings. We checked the exported layout for continuous routes.</p>
 <p class="note">Team blockout · Design draft for portfolio use only. I worked with a level designer on the routes and used AI to help revise and check the layout.</p></div>
 </div>
 <figure class="blockout-study">
@@ -336,17 +336,82 @@
 <h3>Dungeon layout &amp; quests</h3><p class="lead">How do you invite a party to explore when the boss is straight ahead?</p>
 <p>I worked with a level designer on the stairs, sightlines and enemy groups. I wanted the landing to give players a moment to look into a side room before committing to a fight.</p>
 <p>I built blockouts in the team’s editor, handed off JSON placement data and design notes, then played the shared hub, first floor and wave defense in the client.</p>
-<p class="note">Design draft · Highlighted areas show the intended sequence.</p>
+<p class="note">Design draft · Highlighted areas show the intended sequence.</p><a class="study-link" href="#layout-study">See the turn before and after the change ↓</a>
 </div></div>
 <div class="folds">
-<details open><summary>Level design &amp; blockout</summary><div class="pair">
-<figure id="stair"><a href="media/descent.png" target="_blank" rel="noopener" aria-label="Open full blockout study"><img loading="lazy" src="media/descent.png" alt="Top-down assembly court and side view of the descending stairs"></a><figcaption>Blockout study · Design draft · AI-assisted illustration with labels removed</figcaption></figure>
-<div><h4>Make the descent feel physical</h4><p>From the central hub, I wanted the party to see a way down. The section view lets the team check how a staircase could do that and still meet the existing entrance.</p><p>On the next floor I moved the landing into a connecting passage and reviewed proposed enemy groups. My next check would be to walk in from each entrance and compare when the first enemies come into view.</p></div></div></details>
-<details><summary>Party quests &amp; defense</summary><div class="pair"><div><h4>The party finished while I was reading</h4><p>Two characters missed credit in a simulated run. I checked the quest logs and located the stalled objective. The cause remained open. I also had to decide what to do when a player accepted a quest after the party had already finished the objective.</p></div><div><h4>Let the player report what happened</h4><p>I separated the party’s progress from each player’s turn-in. The proposed dialogue lets a late reader report a kill from the same run. A new run clears the kill record. Each character keeps their completed quests.</p><p>For the defense event I compared wave progress and timeouts across group sizes. I kept those observations separate from the quest results.</p></div></div></details>
-<details id="combat"><summary>Encounter design &amp; combat testing</summary><div class="pair"><div><h4>When should a player back off?</h4><p>After feedback on armor reduction, I proposed an elite that hits harder with each consecutive strike. Players could focus the threat, dodge or break contact. The revision passed design review. I’d next test whether players recognize the danger in time.</p><p>In separate AI-assisted combat trials, I compared deaths and time to kill. One run began with a character nearly out of health, so it was excluded from the balance comparison.</p></div>
-<div><div class="roles" role="group" aria-label="Explore enemy roles">
-<button aria-pressed="true"><img loading="lazy" src="media/monster-frontal.png" alt="">Front line</button><button aria-pressed="false"><img loading="lazy" src="media/monster-caster.png" alt="">Caster</button><button aria-pressed="false"><img loading="lazy" src="media/monster-aoe.png" alt="">Area attack</button></div><p id="roleText" aria-live="polite">A frontal attack asks the group to read the enemy’s facing. Is there room to step aside?</p><p class="note">Team artwork · My focus was encounter design and player response.</p></div></div></details>
-<details><summary>World design &amp; enemy behavior</summary><div class="pair"><div><h4>Teaching a boss mechanic</h4><p>I wrote encounter notes for two connected areas and adapted them for the shared hub. The idea was to teach individual responses in smaller fights, then combine them in a final encounter.</p><p>In a desert zone, I worked on character sheets for regular enemies, describing attack cues, recovery windows and counters within the available 2D animations.</p></div><div><h4>Giving an underwater quest a cause</h4><p>For an underwater region, I reviewed how creatures compete for food and territory. If a food source disappears upstream, who feels it first? I used that question to revise the food web and the order in which players discover the conflict.</p><p class="note">Worldbuilding and quest proposals · Design review</p><a class="see-notes" href="#design-references">Explore the design references</a></div></div></details>
+<details open id="layout-study"><summary>Level design · The turn before the fight</summary>
+<div class="pair study-pair">
+  <figure class="route-comparison">
+    <svg viewBox="0 0 470 216" role="img" aria-label="Illustrative floor plans. A tight turn after the stairs hides the side path. A longer landing opens a line of sight toward the side room.">
+    <defs><pattern id="study-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#81bdb5" opacity=".13"/></pattern>
+      <pattern id="stair-line" width="36" height="7" patternUnits="userSpaceOnUse"><rect width="36" height="7" fill="#779c9b"/><path d="M0 6H36" stroke="#193c41" stroke-width="2"/></pattern></defs>
+    <rect width="470" height="216" rx="12" fill="#122f34"/><rect width="470" height="216" rx="12" fill="url(#study-grid)"/>
+    <g fill="#d9ecdf" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600"><text x="22" y="26">01   Tight turn</text><text x="255" y="26">02   Longer landing</text></g>
+    <path stroke="#567679" d="M235 20V196"/>
+    <g fill="#385b5d" stroke="#96bdb5" stroke-width="2" stroke-linejoin="round">
+      <path d="M38 188V86H132V50H206V115H165V130H77V188Z"/>
+      <path d="M279 188V59H450V127H361V102H318V188Z"/>
+    </g>
+    <g fill="url(#stair-line)"><path d="M39 130H76V187H39Z"/><path d="M280 130H317V187H280Z"/></g>
+    <path d="M298 86L440 61V105Z" fill="#a7f1c8" opacity=".26"/>
+    <g stroke="#ffcf76" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M57 180V108H121m-8-7 8 7-8 7"/><path d="M298 180V84H392m-8-7 8 7-8 7"/></g>
+    <g fill="#ffcf76" stroke="#122f34" stroke-width="2"><circle cx="57" cy="108" r="6"/><circle cx="298" cy="84" r="6"/></g>
+    <path d="M165 74l16 16m0-16-16 16" stroke="#ffa089" stroke-width="4"/>
+    <path d="M406 83l7 8 15-17" stroke="#b2ffcd" stroke-width="4" fill="none"/>
+    </svg>
+    <figcaption>Illustrative plans drawn for this portfolio. The gold line follows a player coming up the stairs.</figcaption>
+  </figure>
+  <div><h4>Can I see the fight before I enter it?</h4>
+  <p>I marked two tight approaches and asked the level designer to compare a loop around the court with a shortcut across it. The next drafts widened the turn and straightened the stairs.</p>
+  <p>On a later floor, I proposed moving the landing into the passage. That gives the party somewhere to stop and look into a side room. I’d walk both routes with the same camera and mark the first frame where an enemy becomes visible.</p>
+  <a href="#stair" class="study-link">See the stair section ↓</a></div>
+</div>
+<figure id="stair" class="stair-study"><a href="media/descent.png" target="_blank" rel="noopener"><img loading="lazy" src="media/descent.png" alt="Top-down study of a circular hall beside a section through two flights of stairs"></a><figcaption>Design draft · AI-assisted illustration with labels removed. I used a side view to check how the descent could meet the existing entrance.</figcaption></figure>
+</details>
+<details><summary>Party quests · Credit for late arrivals</summary><div class="pair"><div><h4>The party finished while I was reading</h4><p>Two characters missed credit in a simulated run. I checked the quest logs and located the stalled objective. The cause remained open. I also had to decide what to do when a player accepted a quest after the party had already finished the objective.</p></div><div><h4>Let the player report what happened</h4><p>I separated the party’s progress from each player’s turn-in. The proposed dialogue lets a late reader report a kill from the same run. A new run clears the kill record. Each character keeps their completed quests.</p></div></div></details>
+<details id="combat"><summary>Encounter design · What makes a player back off?</summary>
+<div class="pair">
+  <div><h4>Make the second hit a decision</h4>
+    <p>After feedback on an armor penalty, I proposed an elite whose consecutive hits deal more damage. The revision passed design review. I wanted the first hit to get the player’s attention and the next to make them weigh finishing the fight against breaking contact.</p>
+    <p>I’d watch whether players step out, switch targets or keep attacking. If they only retreat once their health is nearly gone, I’d revisit the warning before raising the damage.</p>
+  </div>
+  <div><h4>Where does each enemy belong?</h4>
+    <p>I placed groups and spawn points around the routes. When an entrance moved, I checked the approach again. The same pack can feel very different when players first see it from a staircase.</p>
+    <div class="roles" role="group" aria-label="Explore enemy roles">
+<button aria-pressed="true"><img loading="lazy" src="media/monster-frontal.png" alt="">Front line</button><button aria-pressed="false"><img loading="lazy" src="media/monster-caster.png" alt="">Caster</button><button aria-pressed="false"><img loading="lazy" src="media/monster-aoe.png" alt="">Area attack</button></div><p id="roleText" aria-live="polite">Front line · I’d leave a clear step to either side of the approach so players can dodge a frontal attack.</p><p class="note">Team artwork · My focus was encounter design and player response.</p>
+  </div>
+</div>
+<div class="study-note"><b>Comparing runs.</b> I reviewed deaths and time to kill in AI-assisted trials. I excluded a run that started with a character nearly out of health. A separate route comparison used different entrances and party compositions, so I couldn’t attribute the change in first contact to placement alone.</div>
+</details>
+<details id="wave-defense"><summary>Wave defense · Where did the party lose time?</summary>
+<div class="pair"><div><h4>Two parties hit the same timer</h4><p>I played the defense event in the client. In separate simulations, two party sizes reached different waves before both ran out of time. A pass or fail alone would have hidden that difference.</p></div>
+<div><h4>What I’d measure next</h4><p>I’d split each wave into travel, combat and recovery. If the party spends its time chasing the last enemy, I’d move that spawn closer before changing anyone’s damage. If the next wave lands while the group is still recovering, I’d test a longer pause.</p></div></div>
+</details>
+<details id="handoff"><summary>Technical design · From a room plan to a test case</summary>
+<div class="pair study-pair">
+<div><h4>What the placement file leaves out</h4>
+<p>I exported placement data as JSON and wrote notes for developers about encounter triggers and quest credit. Coordinates show where to put a group. The notes explain when the fight should start and what happens if a teammate arrives late.</p>
+<p>For a handoff, I’d walk through one arrival, one late join and one return to the room. Each needs a clear expected result.</p></div>
+<figure class="spec-example"><small>Fictional handoff example</small>
+<pre><code>{
+  "area": "lantern_hall",
+  "start": "enter_ring",
+  "spawn": [4, 2],
+  "repeat": false
+}</code></pre>
+<figcaption>Wait on the landing and the room stays quiet. Cross the ring and the group appears once. A late arrival or a return visit must not spawn a second group.</figcaption></figure>
+</div></details>
+<details id="world"><summary>Worldbuilding · How a food shortage becomes a quest</summary>
+<div class="pair"><div><h4>Show the player what used to be normal</h4>
+<p>I reviewed food sources, territories and migration in an underwater region. I worked backward from a creature crossing into unfamiliar territory to the food shortage that could explain it. Then I reordered the clues so players could see the change before hearing the explanation.</p></div>
+<div><small>Fictional quest example</small><ol class="story-trail">
+<li><b>At the reef</b>Small fish feed on the kelp beside the pier.</li>
+<li><b>On the return trip</b>The kelp is bare. The school has moved into the harbor.</li>
+<li><b>At the ferry</b>A predator follows its prey into the shipping lane. The player now has a reason to trace the shortage upstream.</li></ol></div></div>
+<a class="see-notes" href="#design-references">Explore the design references</a></details>
+<details id="enemy-notes"><summary>Enemy behavior · Teaching a boss mechanic</summary>
+<div class="pair"><div><h4>One response at a time</h4><p>I wrote encounter notes for two connected areas and adapted them for the shared hub. Smaller fights introduce individual responses before a final encounter asks the group to combine them.</p></div>
+<div><h4>Can the animation give a fair warning?</h4><p>I prepared character sheets for regular enemies in a desert region. I flagged an attack direction that the available 2D poses couldn’t clearly communicate and documented the warning, counter and recovery window.</p></div></div></details>
 </div></section>
 <section data-area="games" id="farm">
 <div class="split farm-heading">
@@ -375,7 +440,9 @@
 <p>I placed the planting beds around the pond and kept the dining terrace in view. The idea is that a gardener can spot a queue and switch to serving without losing gardening experience.</p>
 <p>I let servers carry one or two plates to the same table as soon as the food is ready. The bill waits until everyone has finished eating. I directed the layout and rules, reviewed playtests and used AI to help implement the prototype in Roblox Studio.</p>
 <details><summary>What I’d test next</summary><p>When storage fills up, does the gardener notice the guests and go help? I’d time how long it takes to pick another job and note whether a teammate has to ask.</p></details>
-<details><summary>Progression &amp; mistakes</summary><p>Team bonuses reward a good shift. A farmer can pursue quality or a larger harvest, but a cook can still spoil the best ingredients. I want to find the point where a cooking mistake stops being a funny story and starts making a teammate feel blamed.</p></details>
+<details id="progression"><summary>Progression · Why switch jobs mid-shift?</summary>
+<p>I separated experience by job so the gardener can help serve a table without losing progress in the garden. A good shift earns the team a bonus. That gives a specialist a reason to notice the queue.</p>
+<p>Consider a farmer choosing between a bigger harvest and higher quality. More produce keeps tables moving. Better ingredients raise the stakes for the cook, who can still spoil a dish. I’d test when a mistake stops feeling funny and starts making a teammate feel blamed.</p></details>
 </div>
 <figure><div class="gallery"><img id="scene" loading="lazy" src="counter.jpg" alt="Ingredient drop-off by the kitchen"><video id="farmvideo" hidden muted playsinline controls preload="none" aria-label="Farm Kitchen prototype"></video></div>
 <div class="controls" id="scenes" role="group" aria-label="Earlier prototype screenshots and clips"><button aria-pressed="true">Delivery</button><button aria-pressed="false">Kitchen</button><button aria-pressed="false">Guests</button><button aria-pressed="false">▶ Shift</button><button aria-pressed="false">▶ Fishing</button></div>
@@ -386,6 +453,32 @@
 <figure><video muted playsinline controls preload="metadata" poster="words.jpg" src="The_Happy_Words_Thesis_480p.mp4" aria-label="The Happy Words demo"></video>
 <div class="controls" id="chapters"><button data-time="112">Pictures</button><button data-time="144">Word Scramble</button><button data-time="176">Choices</button></div><figcaption>Jump to a puzzle · Student demo with Thai captions · 4:33</figcaption></figure>
 <div><div class="kicker">Bangkok University · Team thesis</div><h3>The Happy Words</h3><p class="lead">A reason to use a new word.</p><p>As director and game developer, I worked with my team on a 2D Unity game for high school students. Players help people around town by matching clues to pictures, spelling words with letter tiles and choosing answers in context.</p><p><strong>I designed and coded Word Scramble.</strong> Players arrange shuffled letter tiles to spell the word they need.</p><p>Hints give a stuck player another way into the puzzle. A notebook keeps vocabulary and play history available for review.</p></div></section>
+<section id="chocolate" data-area="games" class="split">
+<div>
+  <div class="kicker">Unity · Four-scene horror demo</div>
+  <h3>Chocolate</h3>
+  <p class="lead">How can a sound change the player’s next move?</p>
+  <p>I designed and built this four-scene demo in Unity. I handled every part of development except the artwork.</p>
+  <p>I used a phone call to turn a sound into a decision. The phone rings until the player picks up. A whisper replaces the ring, dialogue starts and the previous objective clears.</p>
+  <p>In the kitchen, entering a trigger plays a sound and changes the objective to finding its source. The player gets a direction to investigate without seeing what made the noise.</p>
+</div>
+<figure class="cue-sheet">
+  <small>Interaction study &nbsp; / &nbsp; Phone call</small>
+  <div class="cue-strip" aria-hidden="true">
+    <svg viewBox="0 0 340 96" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+      <g stroke="#e5c68d"><path d="M17 49c0-24 70-24 70 0v8H69V46c-5-4-29-4-34 0v11H17z" fill="#572e32"/><path d="M41 51v5L27 70v8h50v-8L63 56v-5M40 56h24"/><ellipse cx="52" cy="66" rx="8" ry="5"/>
+      <path d="M13 22l9 7m-1-16 8 11m54-2-8 7m-1-16-6 11" stroke="#f58660"/></g>
+      <path stroke="#bf9286" d="M102 52h29m-6-6 6 6-6 6m78-6h29m-6-6 6 6-6 6"/>
+      <g stroke="#ef9977"><path d="M145 48v8m6-18v28m6-45v62m6-48v34m6-24v14m6-23v32m6-44v56m6-38v20m6-14v8"/></g>
+      <g stroke="#e5c68d"><path d="M252 26h70v44h-44l-13 11V70h-13z"/><path d="M265 43h43m-43 11h27"/></g>
+    </svg>
+    <div><span>Ring</span><span>Whisper</span><span>Dialogue</span></div>
+  </div>
+  <div class="cue-event"><span>Trigger</span><b>Player answers the phone</b></div>
+  <div class="cue-event"><span>Objective</span><b>Clear the previous prompt</b></div>
+  <figcaption>Sequence diagram based on my Unity scripts.</figcaption>
+</figure>
+</section>
 <section id="checklist" data-area="qa tools" aria-labelledby="check-title">
   <div class="check-story">
     <div>
@@ -406,13 +499,19 @@
       <p>I documented the test environment, steps, observed behavior and how often the issue occurred. I attached supporting evidence and used translation tools when the team needed a report in another language.</p>
     </div>
   </div>
+<div id="bug-tracking" class="study-band">
+<div><small>My proposal &nbsp; / &nbsp; QA workflow</small><h4>A bug tracker for the team</h4>
+<p>I proposed a bug-tracking system for our team. When a fix came back for testing, I wanted any tester to be able to trace it to the original report, evidence and steps to repeat.</p></div>
+<div><h4>How I compared the options</h4>
+<p>I compared how each tool linked test cases to defects and showed which fixes still needed a retest. I weighed cost and training time, then refined my criteria with feedback from my team lead.</p></div>
+</div>
 </section>
 <section data-area="tools qa" id="tools">
 <div class="kicker">AI-assisted development</div><h3>Tools for design &amp; QA</h3>
 <p class="intro">I define the rules, use AI to build a working version, then check where the output could mislead a designer or tester.</p>
 <p><a class="qc-link" href="#checklist">Read about the team checklist ↑</a></p>
 <div class="bench"><div class="choices" role="group" aria-label="Tool case studies">
-<button aria-pressed="true">Pack QA Checker</button><button aria-pressed="false">Shop imports</button><button aria-pressed="false">Gacha simulator</button><button aria-pressed="false">AI Food Assistant</button><button aria-pressed="false" aria-controls="design-references">Design references</button><button aria-pressed="false">SQL investigations</button><button aria-pressed="false">Chess training</button></div>
+<button aria-pressed="true">Pack QA Checker</button><button aria-pressed="false">Shop imports</button><button aria-pressed="false">Gacha simulator</button><button aria-pressed="false">AI Food Assistant</button><button aria-pressed="false" aria-controls="design-references">Design references</button><button aria-pressed="false">SQL investigations</button><button aria-pressed="false" aria-controls="tempo">Tempo · Chess training</button></div>
 <div class="cases">
 <article><small>Local pilot · Python &amp; TypeScript</small><h4>Is the pack wrong, or is the screenshot unreadable?</h4><p>Testers compare a spec with shop listings, reward data and receipts. A blurry quantity can produce a false alarm.</p><p>I defined the comparison rules and used AI to help implement them. A blurry receipt needs another capture. A clear shortfall needs a defect report. I asked for a way to reopen a check when late evidence arrived. Excel remained the approval record.</p>
 <div class="example"><label for="quantity">Simulated receipt · Expected quantity of 10</label><select id="quantity"><option value="unknown">Unreadable receipt</option><option value="fail">Receipt shows 8</option><option value="pass">Receipt shows 10</option></select><output for="quantity" aria-live="polite">Unverifiable · Request a clearer receipt.</output></div></article>
@@ -433,7 +532,14 @@
 <details><summary>Boss mechanics</summary><p>I organized the cues, player responses and visual references for several boss encounters. This made it possible to trace a mechanic from the fight that introduces it to the final fight that combines it with others.</p></details>
 </div></article>
 <article hidden><small>Live operations · SQL &amp; Codex</small><h4>Following a missing purchase</h4><p>A player reported paying for an item that never arrived. I used Codex to help draft SQL queries, compared purchase and delivery records, and prepared the evidence for senior review.</p><p>The decision on compensation stayed with the responsible team.</p></article>
-<article hidden><small>Personal prototype · Learning design</small><h4>How much help should a missed move reveal?</h4><p>I used AI to turn mistakes from a player’s chess games into practice positions. I asked for the replay to distinguish the move played in the game from the line suggested by the engine.</p><p>A wrong try restores the position without giving away the answer. If a different move also delivers immediate checkmate, the trainer accepts it. Both cases have regression tests.</p></article>
+<article id="tempo" hidden>
+<small>Tempo · Personal prototype</small>
+<h4>How much should a hint reveal?</h4>
+<p>I used AI to turn mistakes from chess games into exercises. I wanted players to see the difference between their move and the engine’s suggestion, then try again before seeing the solution.</p>
+<figure class="tempo-board"><a href="media/tempo-pin.png" target="_blank" rel="noopener"><img src="media/tempo-pin.png" loading="lazy" width="800" height="648" alt="Tempo analysis compares the move played with the engine’s queen capture. A line marks the pawn pinned to its king."></a>
+<figcaption>In this review, moving the pawn would expose the king. The line on the board explains why. <a href="media/tempo-pin.png" target="_blank" rel="noopener">Open image ↗</a></figcaption></figure>
+<p>Two cases shaped the feedback. A wrong move restores the position without giving away the answer. A different move that also delivers immediate checkmate counts as a win. Both regression tests passed.</p>
+</article>
 </div></div>
 <details><summary>Research concepts</summary><p><b>Listing search.</b> Read item names from screenshots with OCR, match candidates in SQL and ask a reviewer to confirm ambiguous matches.</p><p><b>Color accessibility.</b> Flag screenshots where critical feedback depends on hue alone, then let a tester review whether shape or text also communicates the change.</p><p><b>AI-assisted design logs.</b> Sort meeting notes into proposed rules, decisions and open questions so a draft suggestion cannot quietly become a requirement.</p></details>
 </section>
@@ -441,7 +547,14 @@
 <div class="kicker">Research &amp; live operations</div><h3>Player investigations</h3>
 <div class="pair"><div><h4>A crash that took two skills</h4><p>Each upgrade passed in isolation. During maintenance I noticed a delayed crash and raised the risk while investigating. It took both upgrades together to reproduce it. I added the combination to every patch’s regression checklist.</p></div>
 <div><h4>Why change heroes?</h4><p>During a month of prelaunch research on a party-based mobile RPG, I changed healers and team compositions to study progression stalls, idle play and consecutive boss fights. I proposed catch-up experience and clearer pack descriptions for Thai players.</p></div></div>
-<details><summary>What can an automated shop check prove?</summary><p>I specified checks for a read-only Playwright pilot. A listing could match, need review or be blocked because the page could not be verified. The pilot stopped before purchase.</p><p>In one regression case, two reward tables both totalled 100%, yet the individual rewards had different odds. Checking each row caught the error that a total alone would miss.</p></details>
+<details id="shop-check"><summary>Playwright · A missing listing and a wrong quantity</summary>
+<div class="pair study-pair"><div><h4>What can we actually verify?</h4><p>I specified read-only checks that compared shop listings with the planning team’s requests. If a page couldn’t be read, the tester needed to restore access first. The pilot stopped before purchase.</p>
+<p>In a separate regression check, two reward tables both added up to 100%. Comparing individual rows exposed the different odds.</p></div>
+<figure class="sample-results">
+<small>Portfolio test · Fictional listings</small>
+<table><thead><tr><th>Listing</th><th>Planned</th><th>Read</th><th>Result</th></tr></thead><tbody><tr><th scope="row">Harbor lamp</th><td>6</td><td>6</td><td>Match</td></tr><tr><th scope="row">Paper glider</th><td>4</td><td>3</td><td>Mismatch</td></tr><tr><th scope="row">Ink refill</th><td>8</td><td>Unavailable</td><td>Blocked</td></tr></tbody></table>
+<figcaption>Playwright read three local test pages. An unavailable listing has no observed quantity, so the check remains blocked.</figcaption>
+</figure></div></details>
 <details><summary>Shop coverage, support &amp; combat feedback</summary><p>A fashion shop appeared outside the announced patch scope. That incident raised a coverage question for me. What can a player buy today that the release notes don’t mention?</p><p>In a separate high-damage report I compared footage with possible builds and asked the planner to confirm the interaction. During a blind archer playtest I also logged resource visibility and downtime between attacks.</p></details></section>
 <section id="experience"><div class="kicker">Background</div><h3>Experience</h3>
 <div class="timeline">
@@ -455,7 +568,7 @@
   <div>
     <h4>Games &amp; coursework</h4>
     <p><b>The Happy Words · Team thesis</b><br>I designed and coded the <a href="#thesis">Word Scramble puzzle</a> in our Unity game.</p>
-    <p><b>Other games</b><br>Mirus · Side project<br>Chocolate · Horror game</p>
+    <p><b>Chocolate · Unity horror demo</b><br><a href="#chocolate">How I used sound and objectives across four scenes</a></p>
     <p><b>Bangkok University · Coursework</b><br>Network Project and Unity exercises in A* pathfinding and waypoint navigation.</p>
   </div>
   <div>
@@ -471,7 +584,7 @@
 </section></main>
 <footer class="sky" id="contact"><div class="wrap"><div class="kicker">Ayutthaya, Thailand · Bangkok or remote</div><h2>Let’s talk games.</h2>
 <a href="mailto:phongphan.pets@gmail.com">phongphan.pets@gmail.com</a>
-<div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf" download>Game design résumé</a><a href="Phongphan_QA_Resume.pdf" download>QA résumé</a><a href="Phongphan_EXE_CV.pdf" download>CV</a><a href="Phongphan_Portfolio.pdf" download>Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
+<div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf?v=9c70eba154" download>Game design résumé</a><a href="Phongphan_QA_Resume.pdf?v=55b8590ea7" download>QA résumé</a><a href="Phongphan_EXE_CV.pdf?v=6e8bd51fdc" download>CV</a><a href="Phongphan_Portfolio.pdf" download>Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
 <dialog aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Close">×</button></form><h4 id="modalTitle">Download PDFs</h4><p class="note">Choose a résumé for the role, the full CV or the illustrated portfolio.</p><div id="downloads"></div></dialog>
-<script src="portfolio.js?v=team1"></script></body></html>
+<script src="portfolio.js?v=5c272626c2"></script></body></html>
 

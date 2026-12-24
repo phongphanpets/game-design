@@ -72,7 +72,9 @@ function reveal(hash){
   const target=document.getElementById(hash.slice(1));
   if(!target)return;
   if(target.closest('section[hidden]'))showWork('all');
-  if(hash==='#design-references')$('[aria-controls="design-references"]').click();
+  if(hash==='#design-references'||hash==='#tempo')$('.choices [aria-controls="'+target.id+'"]').click();
+  const fold=target.closest('details');
+  if(fold)fold.open=true;
   if(target.tagName==='DETAILS')target.open=true;
 }
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>reveal(a.hash)));
@@ -161,14 +163,14 @@ group('.steps',i=>{
   $('.floor img').alt=['Unmarked floor plan with a central hall and side rooms','First half through the lower side rooms to the right-hand staircase','Second half through the upper left wing and back to the final chamber'][i];
 });
 group('.roles',i=>$('#roleText').textContent=[
- 'A frontal attack asks the group to read the enemy’s facing. Is there room to step aside?',
- 'A caster in the back row changes target priority. Can a player reach it without drawing another group?',
- 'A persistent hazard takes floor space away. Where can the party regroup once it lands?'
+ 'Front line · I’d leave a clear step to either side of the approach so players can dodge a frontal attack.',
+ 'Caster · A back-row caster creates a choice. Can the party reach it without pulling the next group?',
+ 'Area attack · I’d keep one exit clear so a hazard forces movement without trapping the party on the stairs.'
 ][i]);
 group('.choices',i=>{
   const articles=all('.cases article');
   articles.forEach((a,j)=>a.hidden=i!==j);
-  if(location.hash==='#design-references'&&articles[i].id!=='design-references')history.replaceState(null,'','#tools');
+  if(['#design-references','#tempo'].includes(location.hash)&&'#'+articles[i].id!==location.hash)history.replaceState(null,'','#tools');
 });
 reveal(location.hash);
 $('#quantity').onchange=e=>$('output').textContent={
