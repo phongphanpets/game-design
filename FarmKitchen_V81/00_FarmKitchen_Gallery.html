@@ -2,7 +2,8 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farm Kitchen · In-game gallery</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#faf7ed;color:#193e34;font:16px 'Segoe UI',Tahoma,sans-serif}main{max-width:1440px;margin:auto;padding:clamp(18px,4vw,58px)}header,nav,figcaption,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c8c9b9;padding-bottom:22px}small,footer{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#815032}h1{font:600 clamp(42px,6vw,80px)/1 Georgia,serif;letter-spacing:-.045em;margin:10px 0 0}p{margin:0;max-width:39ch;line-height:1.6}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #ad5226;outline-offset:3px}figure{margin:24px 0 8px}img{display:block;width:100%;aspect-ratio:1736/764;object-fit:contain;border-radius:10px}figcaption{padding:13px 1px;font-weight:600}nav{margin:32px 0 18px;justify-content:flex-start;gap:7px}button{font:600 14px 'Segoe UI',sans-serif;cursor:pointer;border:1px solid #bec7b8;background:none;color:inherit;border-radius:30px;padding:10px 17px;min-height:44px}button[aria-pressed=true]{background:#204c3e;color:white;border-color:#204c3e}section{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}article a{display:block}article span{display:block;margin:10px 0 0;font-weight:600}article small{margin-right:10px}footer{margin-top:36px;padding-top:20px;border-top:1px solid #c8c9b9}#hero{position:relative}#hero>div{display:flex;gap:6px;align-items:center}#hero button{width:44px;padding:0;font-size:19px}#count{min-width:65px;text-align:center}@media(max-width:740px){section{grid-template-columns:1fr}nav{margin-top:20px;gap:5px}nav button{font-size:13px;padding:8px 12px}p{font-size:14px}figcaption{font-size:14px}#hero{gap:9px}footer{letter-spacing:.05em}h1{margin-bottom:3px}}</style>
-<main>
+<link rel="stylesheet" href="../language.css?v=e24510efb2">
+<body data-portfolio="index.html"><main>
 <header><div><small>Roblox Studio &nbsp; / &nbsp; V81 &nbsp; / &nbsp; 24 Dec 2026</small><h1>Farm Kitchen</h1></div><p>Follow lunch from the garden to the table. Select a photo to open it at full resolution.</p></header>
 <figure><a id="original" href="32_Lunch_In_The_Garden.jpg"><img id="photo" src="32_Lunch_In_The_Garden.jpg" alt="Four guests eating beside the tomato beds"></a>
 <figcaption id="hero"><span id="caption" aria-live="polite">Four guests eating beside the tomato beds</span><div><button type="button" aria-label="Previous image" id="prev">←</button><small id="count"></small><button type="button" aria-label="Next image" id="next">→</button></div></figcaption></figure>
@@ -48,19 +49,20 @@
 <footer><span>Local playtest · 1736 × 764 px</span><span>Studio play mode · HUD hidden for daylight views</span></footer></main>
 <script>
 const all=[...document.querySelectorAll('article')],buttons=[...document.querySelectorAll('nav button')],el=id=>document.getElementById(id)
+for(const img of document.querySelectorAll('article img'))img.dataset.enAlt=img.alt
 let set=all,pos=31
 function show(n){
  pos=(n+set.length)%set.length
  const im=set[pos].querySelector('img')
  el('original').href=im.src
  el('photo').src=im.src
- el('photo').alt=im.alt
- el('caption').textContent=im.alt
+ el('photo').alt=im.dataset.enAlt||im.alt
+ el('caption').textContent=im.dataset.enAlt||im.alt
  el('count').textContent=(pos+1)+' / '+set.length
 }
 buttons.forEach(b=>b.onclick=()=>{
  buttons.forEach(t=>t.setAttribute('aria-pressed',t===b))
- set=all.filter(a=>{ a.hidden=b.dataset.new ? !a.dataset.new : b.dataset.pairs ? !a.dataset.pair : b.textContent!=='All' && a.dataset.area!==b.textContent
+ set=all.filter(a=>{ a.hidden=b.dataset.new ? !a.dataset.new : b.dataset.pairs ? !a.dataset.pair : b.dataset.filter!=='All' && a.dataset.area!==b.dataset.filter
  return !a.hidden })
  show(0)
 })
@@ -71,4 +73,4 @@ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='ArrowLeft')show(pos-1)
 })
 show(pos)
-</script></html>
+</script><script data-edition="gallery" src="../language.js?v=b8a0b350bf"></script></body></html>

@@ -291,8 +291,9 @@ footer {
   display: block; overflow-x: auto; max-width: 100%;
 }
 </style>
+<link rel="stylesheet" href="../language.css?v=e24510efb2">
 </head>
-<body>
+<body data-portfolio="index.html">
 <div class="container">
   <header>
     <h1>Gacha Drop Rate Simulator</h1>
@@ -516,6 +517,7 @@ footer {
 </div>
 
 <script>
+function porText(s){return window.porMessage?window.porMessage(s):s}
 const RARITIES = ["SSR", "SR", "R", "N"];
 
 const state = {
@@ -603,7 +605,7 @@ function validatePool() {
 function addItem() {
   const name = document.getElementById("new-item-name").value.trim();
   const rarity = document.getElementById("new-item-rarity").value;
-  if (!name) { alert("Item name cannot be empty"); return; }
+  if (!name) { alert(porText("Item name cannot be empty")); return; }
   state.pool.push({ id: state.nextId++, name, rarity });
   document.getElementById("new-item-name").value = "";
   renderPool();
@@ -613,13 +615,13 @@ function updateItem(id, field, value) {
   if (!item) return;
   if (field === "name") {
     const v = value.trim();
-    if (!v) { alert("Item name cannot be empty"); renderPool(); return; }
+    if (!v) { alert(porText("Item name cannot be empty")); renderPool(); return; }
     item.name = v;
   } else item[field] = value;
   renderPool();
 }
 function deleteItem(id) {
-  if (!confirm("Delete this item?")) return;
+  if (!confirm(porText("Delete this item?"))) return;
   state.pool = state.pool.filter(i => i.id !== id);
   renderPool();
 }
@@ -788,13 +790,13 @@ function countRarities(results) {
 
 // ---------- Single sim ----------
 function runSingle() {
-  if (!validateRates()) { alert("Fix rate settings (must total 100%)"); return; }
-  if (!validatePool()) { alert("Fix item pool (every rarity with rate > 0 needs items)"); return; }
+  if (!validateRates()) { alert(porText("Fix rate settings (must total 100%)")); return; }
+  if (!validatePool()) { alert(porText("Fix item pool (every rarity with rate > 0 needs items)")); return; }
   readBonusInputs();
   const n = Math.floor(Number(document.getElementById("single-rolls").value) || 0);
   const price = Math.max(0, Number(document.getElementById("single-price").value) || 0);
-  if (n < 1) { alert("Number of rolls must be ≥ 1"); return; }
-  if (n > 100000) { alert("Max 100,000 rolls"); return; }
+  if (n < 1) { alert(porText("Number of rolls must be ≥ 1")); return; }
+  if (n > 100000) { alert(porText("Max 100,000 rolls")); return; }
   const sim = simulateRolls(n, { trackFree: false });
   const counts = countRarities(sim.results);
   const itemCounts = {};
@@ -864,13 +866,13 @@ function applyRatePreset(key) {
   validatePool();
 }
 async function runPlayer() {
-  if (!validateRates()) { alert("Fix rate settings"); return; }
-  if (!validatePool()) { alert("Fix item pool"); return; }
+  if (!validateRates()) { alert(porText("Fix rate settings")); return; }
+  if (!validatePool()) { alert(porText("Fix item pool")); return; }
   readBonusInputs();
   const budget = Math.max(0, Number(document.getElementById("p-budget").value) || 0);
   const price = Math.max(1, Number(document.getElementById("p-price").value) || 1);
   const sims = Math.max(1, Math.min(10000, Math.floor(Number(document.getElementById("p-sims").value) || 1000)));
-  if (budget < price) { alert("งบไม่พอแม้แต่ roll เดียว — Budget must be ≥ price per roll"); return; }
+  if (budget < price) { alert(porText("งบไม่พอแม้แต่ roll เดียว — Budget must be ≥ price per roll")); return; }
 
   const paidRolls = Math.floor(budget / price);
   const freeRolls = state.free.enabled ? Math.floor(paidRolls / state.free.every) * state.free.grants : 0;
@@ -1095,12 +1097,12 @@ function renderPlayerResult(s) {
 
 // ---------- Compare Pity ----------
 async function runCompare() {
-  if (!validateRates() || !validatePool()) { alert("Fix configuration first"); return; }
+  if (!validateRates() || !validatePool()) { alert(porText("Fix configuration first")); return; }
   readBonusInputs();
   const budget = Math.max(0, Number(document.getElementById("p-budget").value) || 0);
   const price = Math.max(1, Number(document.getElementById("p-price").value) || 1);
   const sims = Math.max(1, Math.min(10000, Math.floor(Number(document.getElementById("p-sims").value) || 1000)));
-  if (budget < price) { alert("Budget must be ≥ price per roll"); return; }
+  if (budget < price) { alert(porText("Budget must be ≥ price per roll")); return; }
   const paidRolls = Math.floor(budget / price);
   const freeRolls = state.free.enabled ? Math.floor(paidRolls / state.free.every) * state.free.grants : 0;
   const totalRolls = paidRolls + freeRolls;
@@ -1200,7 +1202,7 @@ function configRows() {
 
 // File 1: raw pull log
 function exportSinglePulls() {
-  if (!state.lastSingle) { alert("Run a simulation first"); return; }
+  if (!state.lastSingle) { alert(porText("Run a simulation first")); return; }
   const s = state.lastSingle;
   const rows = [["roll_no", "rarity", "item_name", "pity_source", "cost_thb", "cumulative_cost_thb"]];
   let cum = 0;
@@ -1213,7 +1215,7 @@ function exportSinglePulls() {
 
 // File 2: per-item breakdown
 function exportSingleItems() {
-  if (!state.lastSingle) { alert("Run a simulation first"); return; }
+  if (!state.lastSingle) { alert(porText("Run a simulation first")); return; }
   const s = state.lastSingle;
   // count per item
   const itemCount = {};
@@ -1238,7 +1240,7 @@ function exportSingleItems() {
 
 // File 3: summary + config
 function exportSingleSummary() {
-  if (!state.lastSingle) { alert("Run a simulation first"); return; }
+  if (!state.lastSingle) { alert(porText("Run a simulation first")); return; }
   const s = state.lastSingle;
   const a = analyzeRun(s.results, (s.pool || state.pool).length);
   const totalSSR = s.counts.SSR;
@@ -1277,7 +1279,7 @@ function exportSingleSummary() {
 
 // File 4: comprehensive summary
 function exportPlayerSummary() {
-  if (!state.lastPlayer) { alert("Run a Monte Carlo simulation first"); return; }
+  if (!state.lastPlayer) { alert(porText("Run a Monte Carlo simulation first")); return; }
   const s = state.lastPlayer;
   const an = s.analytics;
   const totalRevenue = s.budget * s.sims;
@@ -1337,7 +1339,7 @@ function exportPlayerSummary() {
 
 // File 5: per-item across all sims
 function exportPlayerItems() {
-  if (!state.lastPlayer || !state.lastPlayer.analytics) { alert("Run a Monte Carlo simulation first"); return; }
+  if (!state.lastPlayer || !state.lastPlayer.analytics) { alert(porText("Run a Monte Carlo simulation first")); return; }
   const s = state.lastPlayer;
   const an = s.analytics;
   const poolByRarity = {}; RARITIES.forEach(r => poolByRarity[r] = state.pool.filter(i => i.rarity === r));
@@ -1359,7 +1361,7 @@ function rateForRarity(rarity) { return state.rates[rarity] || 0; }
 
 // File 6: per-simulation breakdown
 function exportPlayerRuns() {
-  if (!state.lastPlayer || !state.lastPlayer.analytics) { alert("Run a Monte Carlo simulation first"); return; }
+  if (!state.lastPlayer || !state.lastPlayer.analytics) { alert(porText("Run a Monte Carlo simulation first")); return; }
   const s = state.lastPlayer;
   const rows = [["sim_id", "ssr_count", "sr_count", "r_count", "n_count", "unique_ssr", "dupe_ssr", "unique_total", "first_ssr_roll", "hard_pity_triggered", "soft_pity_pulls", "collection_completeness_pct", "cost_per_ssr_thb"]];
   s.analytics.runs.forEach(r => {
@@ -1370,7 +1372,7 @@ function exportPlayerRuns() {
 
 // File 7: SSR distribution histogram
 function exportPlayerHistogram() {
-  if (!state.lastPlayer) { alert("Run a Monte Carlo simulation first"); return; }
+  if (!state.lastPlayer) { alert(porText("Run a Monte Carlo simulation first")); return; }
   const s = state.lastPlayer;
   const rows = [["ssr_count_bucket", "frequency", "percentage", "cumulative_pct"]];
   let cumPct = 0;
@@ -1403,7 +1405,7 @@ function renderHistory() {
   }
 }
 function clearHistory() {
-  if (!confirm("Clear all history?")) return;
+  if (!confirm(porText("Clear all history?"))) return;
   state.history = []; renderHistory();
 }
 
@@ -1421,5 +1423,5 @@ function init() {
 }
 init();
 </script>
-</body>
+<script data-edition="gacha" src="../language.js?v=b8a0b350bf"></script></body>
 </html>
