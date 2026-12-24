@@ -53,7 +53,7 @@ filters.forEach(b=>b.onclick=()=>{
     showPick(pickPanels[0].id);
     markView('#highlights');
   }else{
-    if(isPick(location.hash))markView('#work');
+    markView(type==='all'?'#work':'#work-'+type);
     showWork(type);
   }
 });
@@ -63,6 +63,12 @@ pickButtons.forEach(b=>b.onclick=()=>{
   markView('#'+id);
 });
 function reveal(hash){
+  const match=/^#work-(games|tools|qa)$/.exec(hash);
+  if(match){
+    showWork(match[1]);
+    requestAnimationFrame(()=>{if(location.hash===hash)$('#work').scrollIntoView({block:'start'})});
+    return;
+  }
   if(isPick(hash)){
     showPick(hash==='#highlights'?pickPanels[0].id:hash.slice(1));
     requestAnimationFrame(()=>{if(isPick(location.hash))$('#work').scrollIntoView({block:'start'})});

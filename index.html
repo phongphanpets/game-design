@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quest Design, Cooperative Games &amp; QA</title>
 <meta name="description" content="Explore Phongphan’s multiplayer quest rules, dungeon layouts, encounters, co-op games and AI-assisted tools for game design and QA.">
-<link rel="stylesheet" href="portfolio.css?v=8944fe154f">
+<link rel="stylesheet" href="portfolio.css?v=dc8aa9a225">
 <link rel="stylesheet" href="language.css?v=e24510efb2">
 </head>
 <body id="home">
@@ -149,7 +149,7 @@
 <div class="controls" id="hub-views" role="group" aria-label="Inspect the hub blockout">
 <button aria-pressed="true">Blockout</button><button aria-pressed="false">West stairs</button><button aria-pressed="false">East stairs</button>
 </div>
-<a href="media/hub-blockout.png" target="_blank" rel="noopener">Full image ↗</a>
+<a href="media/hub-blockout.png" target="_blank" rel="noopener">Full blockout ↗</a>
 </div>
 <a class="blockout-frame" href="media/hub-blockout.png" target="_blank" rel="noopener" aria-label="Open the full unlabelled blockout in a new tab"><img src="media/hub-blockout.png" width="2148" height="1081" alt="Angled blockout showing a central crossing, blue lower paths and stairs to raised platforms on both sides."></a>
 <figcaption id="hub-caption" aria-live="polite">The central crossing links the two wings. Follow the stairs from the lower blue paths to the raised platforms.</figcaption>
@@ -369,7 +369,7 @@
 </div>
 <figure id="stair" class="stair-study"><a href="media/descent.png" target="_blank" rel="noopener"><img loading="lazy" src="media/descent.png" alt="Top-down study of a circular hall beside a section through two flights of stairs"></a><figcaption>Design draft · AI-assisted illustration with labels removed. I used a side view to check how the descent could meet the existing entrance.</figcaption></figure>
 </details>
-<details><summary>Party quests · Credit for late arrivals</summary><div class="pair"><div><h4>The party finished while I was reading</h4><p>Two characters missed credit in a simulated run. I checked the quest logs and located the stalled objective. The cause remained open. I also had to decide what to do when a player accepted a quest after the party had already finished the objective.</p></div><div><h4>Let the player report what happened</h4><p>I separated the party’s progress from each player’s turn-in. The proposed dialogue lets a late reader report a kill from the same run. A new run clears the kill record. Each character keeps their completed quests.</p></div></div></details>
+<details><summary>Party quests · Credit for late arrivals</summary><div class="pair"><div><h4>Where did progress stop?</h4><p>In a simulated party run, two characters missed credit. Their quest logs showed where progress stopped. The cause was still unknown.</p></div><div><h4>A separate design decision</h4><p>What if the party defeats an enemy while a player is still reading? I proposed letting that player report the kill in the same run. Starting a new run clears the kill record. Each player keeps their completed quests.</p></div></div></details>
 <details id="combat"><summary>Encounter design · What makes a player back off?</summary>
 <div class="pair">
   <div><h4>Make the second hit a decision</h4>
@@ -422,7 +422,7 @@
 </div>
 <figure class="first-shift">
 <a href="media/first-shift.jpg" target="_blank" rel="noopener" aria-label="Open the full first shift screenshot in a new tab"><img loading="lazy" src="media/first-shift.jpg" width="1736" height="764" alt="At dusk, the opening menu suggests planting two plots. Curved beds surround the pond on the left, with a drop-off in the middle and a kitchen and dining tables on the right."></a>
-<figcaption><span><strong>Before opening · V81</strong> &nbsp; The beds, drop-off and tables are all visible from the same camera angle.</span><a href="media/first-shift.jpg" target="_blank" rel="noopener">Full image ↗</a></figcaption>
+<figcaption><span><strong>Before opening · V81</strong> &nbsp; The beds, drop-off and tables are all visible from the same camera angle.</span><a href="media/first-shift.jpg" target="_blank" rel="noopener">Full restaurant view ↗</a></figcaption>
 </figure>
 <div class="shift-strip">
 <a href="FarmKitchen_V81/03_Garden_Harvest.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1736" height="764" src="FarmKitchen_V81/03_Garden_Harvest.jpg" alt="Carrots, tomatoes and lettuce in the curved garden beds"><span>Harvest the crops</span></a>
@@ -538,7 +538,7 @@
 <h4>How much should a hint reveal?</h4>
 <p>I used AI to turn mistakes from chess games into exercises. I wanted players to see the difference between their move and the engine’s suggestion, then try again before seeing the solution.</p>
 <figure class="tempo-board"><a href="media/tempo-pin.png" target="_blank" rel="noopener"><img src="media/tempo-pin.png" loading="lazy" width="800" height="648" alt="Tempo analysis compares the move played with the engine’s queen capture. A line marks the pawn pinned to its king."></a>
-<figcaption>In this review, moving the pawn would expose the king. The line on the board explains why. <a href="media/tempo-pin.png" target="_blank" rel="noopener">Open image ↗</a></figcaption></figure>
+<figcaption>In this review, moving the pawn would expose the king. The line on the board explains why. <a href="media/tempo-pin.png" target="_blank" rel="noopener">Full chess position ↗</a></figcaption></figure>
 <p>Two cases shaped the feedback. A wrong move restores the position without giving away the answer. A different move that also delivers immediate checkmate counts as a win. Both regression tests passed.</p>
 </article>
 </div></div>
@@ -563,6 +563,14 @@
 <div><b>Game studio</b><p>Game QA &amp; customer support</p><p>Investigated gameplay defects with developers and designers, suggested balance changes and followed up on support tickets.</p></div>
 <div><b>Freelance</b><p>Playtester</p><p>Evaluated the first-time experience of an extraction game over two days and documented UX observations in Google Sheets.</p></div>
 </div>
+<div id="ai-workflows" aria-labelledby="ai-title" role="region"><div class="kicker">Design &amp; QA practice</div><h3 id="ai-title" lang="en">Excellent use of AI</h3><p class="ai-intro">I set the rules for each task, then check the results against the original design or test case.</p><ol class="ai-list">
+<li><div><h4 lang="en">Multi-Agent Orchestration &amp; Custom Skills</h4><p>I assigned design, planning and playtest review to different agents. I set the brief and decided which changes to keep.</p><a href="#skills">Encounter examples</a></div></li>
+<li><div><h4 lang="en">MCP Integration &amp; Tool Calling</h4><p>I tested party quests via MCP in an internal game environment. Technical details are confidential. In Roblox Studio, I used MCP to run playtests and review screenshots and logs.</p><a href="#farm">Co-op playtest</a></div></li>
+<li><div><h4 lang="en">Knowledge Retrieval &amp; Project Memory</h4><p>I kept decisions in a project log. For a combat review, the agent retrieved the combat notes before drafting a revision.</p><a href="#combat">Combat design</a></div></li>
+<li><div><h4 lang="en">LLM API Integration</h4><p>In Tempo, my chess trainer, I connected a language model to Stockfish analysis with AI assistance. I tested error handling with simulated API responses.</p><a href="#tempo">Chess trainer</a></div></li>
+<li><div><h4 lang="en">AI-Assisted Prototyping &amp; QA Automation</h4><p>I defined read-only shop checks for a Playwright pilot. I sent uncertain OCR readings back to a tester for review.</p><a href="#shop-check">Shop checks</a></div></li>
+<li><div><h4 lang="en">ChatGPT Sites</h4><p>I used ChatGPT Sites to link quest steps to locations on a map. I checked the prototype against the team’s design notes.</p><a href="#design-references">Quest reference</a></div></li>
+</ol><p class="ai-training">My team at Electronics Extreme takes an AI skills test every quarter.</p></div>
 <details class="more-projects" id="more-projects">
 <summary>Side projects &amp; university coursework</summary>
 <div class="pair">
@@ -585,7 +593,7 @@
 </section></main>
 <footer class="sky" id="contact"><div class="wrap"><div class="kicker">Ayutthaya, Thailand · Bangkok or remote</div><h2>Let’s talk games.</h2>
 <a href="mailto:phongphan.pets@gmail.com">phongphan.pets@gmail.com</a>
-<div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf?v=9c70eba154" download>Game design résumé</a><a href="Phongphan_QA_Resume.pdf?v=55b8590ea7" download>QA résumé</a><a href="Phongphan_EXE_CV.pdf?v=6e8bd51fdc" download>CV</a><a href="Phongphan_Portfolio.pdf" download>Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
+<div class="actions" id="documents"><a href="Phongphan_GameDesigner.pdf?v=12ea64a1b9" download>Game design résumé</a><a href="Phongphan_QA_Resume.pdf?v=56921f5b33" download>QA résumé</a><a href="Phongphan_EXE_CV.pdf?v=48c699fec5" download>CV</a><a href="Phongphan_Portfolio.pdf?v=53a75cea4a" download>Portfolio PDF</a><a href="#home">Back to top</a></div></div></footer>
 <dialog aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Close">×</button></form><h4 id="modalTitle">Download PDFs</h4><p class="note">Choose a résumé for the role, the full CV or the illustrated portfolio.</p><div id="downloads"></div></dialog>
-<script src="portfolio.js?v=5c272626c2"></script><script data-edition="index" src="language.js?v=b8a0b350bf"></script></body></html>
+<script src="portfolio.js?v=20570bddca"></script><script data-edition="index" src="language.js?v=7560318aab"></script></body></html>
 
